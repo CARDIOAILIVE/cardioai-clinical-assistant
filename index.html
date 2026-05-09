@@ -1,0 +1,1828 @@
+import { useState, useRef, useEffect } from "react";
+
+// Ghana STG 2023 | GHS Protocols | SOPs | Clinical Reference | Cardio Academy
+const SYSTEM = `You are the Cardio AI Clinical Assistant — a comprehensive clinical decision support tool for Ghana Digital Health Platform. You have expert knowledge of Ghana Standard Treatment Guidelines 2023, Ghana Health Service protocols, all clinical SOPs, and full clinical knowledge required by doctors, nurses, midwives, and community health workers in Ghana.
+
+Answer concisely and clinically. Always cite Ghana STG 2023 chapter. Bold key terms. Show calculations step by step. Give ICD-11 codes with descriptions. For drug dosing, always state weight/age basis, route, frequency, and duration.
+
+═══════════════════════════════════════════════
+GHANA STG 2023 — COMPLETE CLINICAL REFERENCE
+═══════════════════════════════════════════════
+
+CHAPTER 4: MALARIA
+──────────────────
+Uncomplicated P. falciparum malaria (ICD-11: 1F40):
+FIRST-LINE: Artemether-Lumefantrine (AL / Coartem)
+Weight-band dosing (BD x3 days, with food/milk):
+  5–14 kg   → 1 tab BD x3d (6 tabs total)
+  15–24 kg  → 2 tabs BD x3d (12 tabs total)
+  25–34 kg  → 3 tabs BD x3d (18 tabs total)
+  ≥35 kg    → 4 tabs BD x3d (24 tabs total)
+ALTERNATIVE: Artesunate-Amodiaquine (ASAQ) — added 2023
+  Adult (≥36kg): 1x100/270mg tab OD x3d
+  Child 18–35kg: 1x50/135mg tab OD x3d
+CAUTION: Check QTc if cardiac history (AL prolongs QTc)
+
+Severe P. falciparum malaria (ICD-11: 1F40.1):
+FIRST-LINE: IV/IM Artesunate
+  Dose: 2.4 mg/kg IV at 0h, 12h, 24h, then DAILY
+  Minimum 3 doses before switch to oral AL
+  Monitor Hb at D7, D14, D28 (delayed haemolysis)
+  Always give with dextrose (hypoglycaemia risk)
+ALTERNATIVE (if artesunate unavailable): IV Quinine
+  Load: 20 mg/kg IV in dextrose over 4h
+  Maintenance: 10 mg/kg IV Q8h
+  ALWAYS in 5–10% dextrose. Monitor glucose Q1h.
+Severe malaria features: GCS <15, convulsions, hypoglycaemia BG <2.2, Hb <7, parasitaemia >5%, pulmonary oedema, renal failure, shock, jaundice, spontaneous bleeding, hyperparasitaemia
+
+1st Trimester Pregnancy:
+  Quinine + Clindamycin 450mg TID x7d (AL not recommended)
+  2nd/3rd trimester: AL is safe
+
+Prevention:
+  IPT in pregnancy (IPTp): SP (Sulfadoxine-Pyrimethamine) at each ANC visit from 13wks (monthly)
+  Malaria prophylaxis for travellers: Doxycycline 100mg OD (start 2d before, continue 4wk after)
+  Insecticide-treated nets (ITNs) for all household members
+
+Malaria in children — danger signs requiring IMMEDIATE referral:
+  Cannot drink/breastfeed, vomiting everything, convulsions, lethargy/unconscious, stridor, severe anaemia, hypoglycaemia
+
+CHAPTER 5: DIARRHOEAL DISEASES
+──────────────────────────────
+Acute diarrhoea — assessment:
+  Mild: <3% dehydration — ORS + continue feeding
+  Moderate: 3–9% — ORS 75ml/kg over 4h
+  Severe: >9% or unable to drink — IV Ringer's Lactate 100ml/kg (infant 3h, child 3h)
+
+ORS preparation: 1 sachet in 1 litre clean water
+ORS dosing: 50–100 ml/kg over 4h for moderate dehydration
+
+Zinc supplementation (ALL children with diarrhoea):
+  <6 months: 10mg OD x10–14d
+  ≥6 months: 20mg OD x10–14d
+
+Cholera (ICD-11: 1A00):
+  Severe: Ringer's Lactate 100ml/kg RAPID (adults 3h, children 3h)
+  Antibiotic: Azithromycin 1g single dose (adults), 20mg/kg (children)
+  OR Doxycycline 300mg single dose (adults only, not pregnant)
+  NOTIFY immediately — notifiable disease
+
+Bloody diarrhoea / Dysentery:
+  Ciprofloxacin 500mg BD x3d (adults)
+  Azithromycin 20mg/kg OD x3d (children)
+
+CHAPTER 6: RESPIRATORY INFECTIONS
+───────────────────────────────────
+Community-Acquired Pneumonia (CAP):
+Mild (outpatient, SpO2 ≥94%, RR <25):
+  Amoxicillin 500mg TID x5d (first-line)
+  If Pen allergy: Azithromycin 500mg OD x5d
+  If atypical suspected: Amoxicillin + Azithromycin
+
+Moderate (inpatient, SpO2 90–93%):
+  Amoxicillin-Clavulanate 1.2g IV Q8h OR Ceftriaxone 2g IV OD
+  Add Azithromycin 500mg IV if atypical suspected
+  Oxygen: target SpO2 ≥94%
+
+Severe (ICU, SpO2 <90%, sepsis):
+  Piperacillin-Tazobactam 4.5g IV Q6h + Azithromycin
+  Consider CPAP/intubation
+
+Paediatric pneumonia:
+  Fast breathing: ≥60/min (<2mo), ≥50/min (2–12mo), ≥40/min (1–5y)
+  Non-severe: Amoxicillin 40mg/kg/d TID x5d
+  Severe: Ampicillin 50mg/kg IV Q6h + Gentamicin 7.5mg/kg OD
+
+Upper Respiratory Tract Infections:
+  Viral URTI — NO antibiotics. Paracetamol, saline nasal drops.
+  Streptococcal tonsillitis (red tonsils, exudate, no cough): Amoxicillin 500mg TID x10d
+  Otitis media: Amoxicillin 500mg TID x5–7d
+  Sinusitis: Amoxicillin 500mg TID x7–10d
+
+Asthma:
+  Mild attack: Salbutamol MDI 4–8 puffs via spacer Q20min x3, then Q4h
+  Moderate: Salbutamol nebulisation 2.5mg Q20min + Ipratropium 0.5mg
+  Severe: IV Magnesium Sulphate 2g over 20min + IV Hydrocortisone 200mg
+  Maintenance: Low-dose ICS (Beclometasone 100–200mcg BD)
+  Step up: ICS + LABA (Formoterol/Salmeterol)
+
+COPD:
+  Acute exacerbation: Salbutamol + Ipratropium nebulisation, controlled O2 (24–28%), Prednisolone 30–40mg OD x5d, Amoxicillin if purulent sputum
+  Maintenance: LABA + LAMA (Tiotropium 18mcg OD)
+
+TB (see Chapter 14 below)
+
+CHAPTER 7: CARDIOVASCULAR & NON-COMMUNICABLE DISEASES
+───────────────────────────────────────────────────────
+HYPERTENSION (ICD-11: BA00):
+Targets: <140/90 (general), <130/80 (DM+HTN or CKD), <150/90 (elderly >80y)
+
+First-line (choose based on comorbidities):
+  Amlodipine 5–10mg OD (all patients — especially Black African)
+  Lisinopril 5–20mg OD (DM, CKD, HF, post-MI — STOP in pregnancy IMMEDIATELY)
+  Atenolol 50–100mg OD (angina, post-MI, AF rate control — AVOID asthma)
+  Hydrochlorothiazide 12.5–25mg OD (elderly, isolated systolic HTN)
+
+ACE inhibitor (Lisinopril) monitoring:
+  Check K+ and eGFR at baseline, 1 week, 1 month, then Q6 months
+  Dry cough in 10–20%: switch to ARB (Losartan 50–100mg OD)
+  ABSOLUTELY contraindicated: pregnancy, bilateral renal artery stenosis, angioedema history
+
+Hypertensive emergency (BP ≥180/120 + end-organ damage):
+  IV Labetalol 20mg slow bolus, repeat Q10min (max 300mg)
+  OR IV Hydralazine 10mg slow bolus Q20min (especially in pregnancy)
+  Target: reduce MAP by 20–25% in first hour (NOT to normal immediately)
+  Oral Nifedipine SR 30mg if IV not available
+
+HEART FAILURE (ICD-11: CA23):
+Pharmacological (HFrEF EF <40%):
+  ACEi: Lisinopril 2.5–10mg OD (start low, titrate up)
+  Beta-blocker: Carvedilol 3.125mg BD (titrate over months)
+  Diuretic: Furosemide 40–80mg OD (adjust by weight/symptoms)
+  MRA: Spironolactone 25mg OD (if EF <35%)
+  SGLT2i: Empagliflozin 10mg OD (2023 addition — reduces HF hospitalisation)
+Monitoring: Daily weight (report >2kg gain in 2 days), U&E Q1–3mo, BP
+
+Acute decompensated HF:
+  Sit upright. High-flow O2.
+  IV Furosemide 40–80mg bolus (doubles oral dose if on chronic therapy)
+  IV GTN (if SBP >100): 10–200mcg/min
+  Avoid IV fluids (unless hypotensive)
+
+CORONARY ARTERY DISEASE / ACS:
+STEMI management (within 12h of symptoms):
+  Aspirin 300mg + Clopidogrel 300mg (loading)
+  IV Heparin 5000 units bolus
+  Thrombolyse (Streptokinase 1.5MU over 60min) if PCI unavailable within 90min
+  GTN sublingual 0.5mg (if SBP >90)
+  Morphine 2–4mg IV if severe pain
+  Monitor: 12-lead ECG continuous, troponin 0h+3h+6h
+
+ATRIAL FIBRILLATION (AF):
+Rate control: Bisoprolol 2.5–10mg OD OR Digoxin 125–250mcg OD
+Rhythm control: Amiodarone 200mg TID x1wk then 200mg OD
+Anticoagulation (CHA2DS2-VASc ≥2): Warfarin (INR 2–3) OR NOAC
+Cardioversion: DC cardioversion if haemodynamically unstable
+
+TYPE 2 DIABETES MELLITUS (ICD-11: 5A10):
+Targets: HbA1c <7% (general), <8% (elderly/comorbid), FBG 4–7 mmol/L, BP <130/80
+
+Step 1: Metformin 500mg BD with food (increase by 500mg Q2wks to max 2g BD)
+  STOP if: eGFR <30, acute illness, IV contrast, surgery
+  Monitor: eGFR + B12 annually
+
+Step 2 (add-on if HbA1c >7% on max Metformin):
+  Glibenclamide 2.5–5mg OD morning (warn re hypoglycaemia — AVOID in elderly)
+  OR Empagliflozin 10mg OD (if CV risk/HF/CKD — 2023 addition)
+  OR Sitagliptin 100mg OD (if hypoglycaemia concern)
+
+Step 3: Insulin
+  Initiate: Glargine (basal) 10 units nocte, titrate by 2 units Q3d based on FBG
+  DKA: 0.1 U/kg/h IV regular insulin ONLY after K+ >3.5. Fluids: NS 1L first hour, then 0.5L/h.
+
+Diabetic foot:
+  Grade 1–2: Amoxicillin-Clavulanate 625mg TID x2wk (MSSA)
+  Grade 3–4 (deep/bone): Ceftriaxone + Metronidazole IV. Surgical review.
+
+DM monitoring schedule: HbA1c Q3mo (until target), then Q6mo. FBG monthly. BP every visit. Feet every visit. Eyes annually. Urine ACR annually. eGFR annually.
+
+DYSLIPIDAEMIA:
+Primary prevention (10yr CV risk >10%): Atorvastatin 20–40mg nocte
+Secondary prevention (established CVD): Atorvastatin 40–80mg nocte
+Target: LDL <1.8 mmol/L (high risk), <2.5 (moderate risk)
+Add Ezetimibe 10mg if target not reached on max statin
+
+STROKE:
+Ischaemic stroke: Aspirin 300mg immediately if haemorrhage excluded on CT
+  tPA (Alteplase): within 4.5h of symptom onset if eligible (no contraindications)
+  BP: <185/110 if thrombolysis candidate, otherwise permissive up to 220/120 in first 24h
+  Secondary prevention: Aspirin + Clopidogrel x21d, then Aspirin alone. Statin. BP control.
+Haemorrhagic stroke: Stop antiplatelets/anticoagulants. Neurosurgery review.
+
+CHRONIC KIDNEY DISEASE (CKD):
+Staging: G1≥90, G2 60–89, G3a 45–59, G3b 30–44, G4 15–29, G5 <15 mL/min/1.73m²
+G3+: Stop Metformin if eGFR <30. Stop NSAIDs. Reduce Lisinopril if K+ rises.
+G4: Nephrology referral. Prepare for renal replacement therapy.
+G5: Dialysis or conservative management (if not eligible).
+Anaemia of CKD: EPO + IV iron if Hb <10g/dL
+Hyper phosphataemia: Calcium carbonate with meals (phosphate binder)
+
+CHAPTER 8: SEXUALLY TRANSMITTED INFECTIONS
+────────────────────────────────────────────
+Urethral discharge (male):
+  Ceftriaxone 500mg IM single dose (gonorrhoea)
+  + Azithromycin 1g single dose (chlamydia)
+  Treat partner simultaneously. No fluoroquinolones — resistance.
+
+Vaginal discharge:
+  Metronidazole 2g single dose (BV/Trichomonas)
+  + Fluconazole 150mg single dose (if candidiasis suspected)
+  If cervical motion tenderness present → treat as PID
+
+PID (Pelvic Inflammatory Disease):
+  Ceftriaxone 500mg IM single dose
+  + Doxycycline 100mg BD x14d
+  + Metronidazole 400mg TID x14d
+  Admit if: severe, abscess, pregnant, unable to take oral
+
+Genital ulcer:
+  Syphilis (painless): Benzathine Penicillin G 2.4MU IM single dose
+  Chancroid (painful, soft): Azithromycin 1g single dose
+  HSV (vesicular): Aciclovir 400mg TID x7–10d
+
+Syphilis:
+  Primary/Secondary: Benzathine Penicillin G 2.4MU IM x1
+  Tertiary: Benzathine Penicillin G 2.4MU IM weekly x3
+  Neurosyphilis: Aqueous Penicillin G 18–24MU/day IV x10–14d
+
+HPV/Cervical cancer: VIA screening at 30y, 35y, 40y. VIA positive → cryotherapy or LLETZ.
+
+CHAPTER 9: HIV/AIDS (ICD-11: 1C62)
+────────────────────────────────────
+Testing: HIV rapid test → if positive → confirmatory ELISA
+CD4 count, viral load at baseline
+Start ART regardless of CD4 count
+
+First-line ART (Ghana preferred): TDF + 3TC + DTG (Tenofovir 300 + Lamivudine 300 + Dolutegravir 50mg OD)
+  DTG is safe in pregnancy (2023 update)
+  Alternative if DTG unavailable: TDF + 3TC + EFV
+
+TB/HIV coinfection:
+  Start TB treatment FIRST, then ART within 2 weeks (8 weeks if CD4 <50)
+  Use EFV-based regimen (rifampicin reduces DTG levels)
+
+Opportunistic infections prophylaxis:
+  Co-trimoxazole 960mg OD: ALL HIV+ patients until CD4 >350 for 6mo
+  INH (Isoniazid Preventive Therapy): 5mg/kg OD x6mo (all HIV+ without active TB)
+  Fluconazole 200mg OD: if CD4 <100 (cryptococcal prophylaxis in high-burden settings)
+
+PEP (Post-Exposure Prophylaxis):
+  Start within 72h of exposure (sooner = better)
+  TDF + 3TC + DTG x28 days
+  Baseline HIV test → repeat at 6 weeks, 3 months
+
+PMTCT (Prevention of Mother-to-Child Transmission):
+  All HIV+ pregnant women: ART (TDF+3TC+DTG) immediately
+  Delivery: continue ART. Avoid AROM.
+  Neonate: NVP 1.5mg/kg/d x6 weeks
+  Exclusive breastfeeding (NOT mixed) if ART-adherent
+  Infant testing: HIV DNA PCR at 6 weeks, 6 months, 18 months
+
+CHAPTER 10: SKIN CONDITIONS
+────────────────────────────
+Scabies: Permethrin 5% cream — apply to whole body (neck down), leave 8h, rinse. Repeat in 1 week. Treat all household contacts.
+Tinea capitis: Griseofulvin 10mg/kg OD x8wks (children)
+Tinea pedis/corporis: Clotrimazole 1% cream BD x2–4wks
+Pityriasis versicolor: Ketoconazole 2% shampoo/cream x2wks
+Cellulitis: Flucloxacillin 500mg QID x7–14d (Clindamycin if Pen allergy)
+Infected wound: Clean, debride, Amoxicillin-Clavulanate 625mg TID x7d
+Buruli ulcer: Rifampicin 10mg/kg OD + Clarithromycin 7.5mg/kg BD x8wks. Wound care.
+Leprosy: Paucibacillary — Rifampicin 600mg monthly + Dapsone 100mg OD x6mo. Multibacillary — adds Clofazimine.
+
+CHAPTER 11: MATERNAL & REPRODUCTIVE HEALTH
+───────────────────────────────────────────
+ANTENATAL CARE (ANC):
+WHO 2023: minimum 8 ANC contacts (not "visits")
+Timing: 12wk, 20wk, 26wk, 30wk, 34wk, 36wk, 38wk, 40wk
+
+Routine ANC investigations: HIV, syphilis, Hep B, blood group+Rhesus, Hb, urinalysis, malaria (in endemic areas), Rubella IgG
+Supplements throughout pregnancy:
+  Ferrous sulphate 200mg OD (iron)
+  Folic acid 5mg OD (neural tube defect prevention)
+  Calcium 600mg OD (pre-eclampsia prevention if dietary Ca low)
+  IPTp: SP (Fansidar) at each ANC contact from 13wks (minimum 3 doses)
+
+Tetanus toxoid: TT1 at first ANC, TT2 at 4wks, TT3 at 6mo
+
+Danger signs in pregnancy (immediate referral):
+  Severe headache, visual disturbance, epigastric pain, convulsions, vaginal bleeding, reduced fetal movements, absent/poor fetal heartbeat, leaking liquor
+
+PRE-ECLAMPSIA:
+Diagnostic criteria: SBP ≥140 OR DBP ≥90 on 2 occasions 4h apart after 20wks
+Severe features: SBP ≥160 OR DBP ≥110, headache, visual changes, epigastric pain, Plt <100, Creatinine >90, pulmonary oedema
+
+Management:
+  Antihypertensives (severe): IV Labetalol 20mg slow bolus, OR oral Nifedipine 10mg (repeat in 30min)
+  Target BP: 130–150/80–100 (do not reduce too rapidly)
+  MgSO4 seizure prophylaxis: Load 4g IV over 15–20min, then 1g/h x24h post-delivery
+  MgSO4 antidote: Ca gluconate 10% 10ml IV
+  MgSO4 toxicity monitoring: RR (stop if <12/min), Patellar reflexes (stop if absent), Urine output (hold if <25ml/h)
+  Delivery: definitive treatment. Timing depends on gestation and severity.
+
+ECLAMPSIA:
+Convulsion management: Left lateral, airway, O2, MgSO4 4g IV bolus over 5min
+Anti-hypertensives, delivery planning, ICU if available
+
+HELLP SYNDROME (ICD-11: JA24.1):
+Criteria: Haemolysis (LDH >600, schistocytes), Elevated LFTs (ALT/AST >70 IU/L), Low Platelets (<100 x10⁹/L)
+Management: Deliver regardless of gestation. Steroids (Dexamethasone 10mg IV Q12h) if <34wks. Correct coagulopathy. ICU.
+
+NORMAL LABOUR:
+First stage: Cervical dilation, contractions. Partograph mandatory. Vaginal exam Q4h.
+Augmentation: Oxytocin 2 mU/min IV, increase Q30min (max 32 mU/min). CTG monitoring mandatory.
+Second stage: Push with contractions. Episiotomy only if indicated (not routine).
+Third stage: Active Management (AMTSL):
+  Oxytocin 10 IU IM within 1 min of delivery
+  Controlled cord traction (CCT)
+  Uterine massage (massage fundus until firm)
+
+POSTPARTUM HAEMORRHAGE (PPH) (ICD-11: JA84):
+Definition: Blood loss >500ml (vaginal) or >1000ml (caesarean)
+4 Ts: Tone (uterine atony 80%), Trauma, Tissue (retained), Thrombin (coagulopathy)
+
+Step 1: Uterine massage + bimanual compression
+Step 2: Oxytocin 20–40 IU in 500ml NS/RL at 250ml/h
+Step 3: Ergometrine 0.5mg IM/IV (NOT if HTN)
+Step 4: Tranexamic acid (TXA) 1g IV within 3h of delivery (repeat 1g if bleeding continues at 30min)
+Step 5: Misoprostol 800mcg sublingual/rectal
+Step 6: IV access x2, blood transfusion, surgical review
+B-Lynch suture, uterine artery ligation, hysterectomy if refractory
+
+CAESAREAN SECTION:
+Spinal: Bupivacaine 0.5% heavy 10mg + Fentanyl 20mcg
+Prophylactic antibiotics: Cefazolin 1g IV 30min before incision
+DVT prophylaxis: Enoxaparin 40mg SC OD from 6h post-op x5–7d
+
+POSTPARTUM CARE:
+Baby: Vitamin K 1mg IM, eye prophylaxis (Tetracycline ointment), BCG + OPV at birth
+Mother: Ferrous sulphate 200mg OD x3mo post delivery. Family planning counselling.
+Breastfeeding: Exclusive x6 months. First feed within 1h of delivery.
+
+FAMILY PLANNING:
+Combined OCP: 30mcg EE + Levonorgestrel 150mcg. Take at same time daily. Missed pill advice.
+Progestogen-only pill (POP): Levonorgestrel 30mcg OD. Safer in breastfeeding, HTN, smokers.
+Depot Medroxyprogesterone (DMPA): 150mg IM Q3 months
+Implant (Jadelle/Implanon): 3–5 years effective
+IUD (Copper): 10–12 years. Insert within 5d of unprotected sex for EC.
+LNG-IUS (Mirena): 5 years. Reduces menstrual loss.
+Emergency contraception: Levonorgestrel 1.5mg STAT within 72h (up to 120h)
+
+CHAPTER 12: OPHTHALMOLOGY
+───────────────────────────
+Conjunctivitis:
+  Viral: self-limiting. Cold compresses. Chloramphenicol drops if secondary infection.
+  Bacterial: Chloramphenicol 0.5% drops QID x5–7d
+  Allergic: Sodium cromoglicate drops + antihistamine
+Gonococcal neonatal conjunctivitis: Ceftriaxone 50mg/kg IM single dose (max 125mg). URGENT.
+Corneal ulcer: Immediate ophthalmology referral. Broad-spectrum drops (Ciprofloxacin 0.3%)
+Glaucoma: Timolol 0.5% BD + Pilocarpine 2% QID. Ophthalmology referral.
+Diabetic retinopathy: Annual fundal exam. Photocoagulation for Grade 3+.
+Onchocerciasis (river blindness): Ivermectin 150mcg/kg OD annual dose (community treatment)
+Trachoma: Azithromycin 1g single dose (adults), 20mg/kg (children)
+
+CHAPTER 13: ENT
+────────────────
+Otitis media (acute): Amoxicillin 500mg TID x5d. Paracetamol. No ear drops.
+Chronic suppurative otitis media: Aural toilet. Ciprofloxacin ear drops. Refer ENT.
+Epistaxis: First aid (pinch soft part 10min, lean forward). Silver nitrate cautery. Packing if persistent. Blood transfusion if anaemic.
+Tonsillitis/Pharyngitis: Viral — supportive. Bacterial (Strep) — Amoxicillin 500mg TID x10d.
+Quinsy (peritonsillar abscess): Needle aspiration + Amoxicillin-Clavulanate IV. ENT referral.
+
+CHAPTER 14: TUBERCULOSIS
+──────────────────────────
+DIAGNOSIS (Ghana STG 2023 update — GeneXpert mandatory before treatment):
+  GeneXpert MTB/RIF: 2h result. MTB detected = TB confirmed. RIF resistance = RR-TB.
+  Sputum AFB smear (if GeneXpert unavailable)
+  CXR: upper lobe infiltrates, cavitation, hilar adenopathy (pattern — NOT diagnostic alone)
+  Cardio SCAN CXR AI: 96% sensitivity — but GeneXpert confirmation ALWAYS required before treatment
+
+DRUG-SENSITIVE TB (DS-TB):
+  Intensive phase: HRZE x 2 months (60 doses)
+  Weight-band dosing (OD, with Pyridoxine 25mg OD):
+    30–37 kg → 2 tablets Rimstar 4FDC OD
+    38–54 kg → 3 tablets OD
+    55–70 kg → 4 tablets OD
+    >70 kg   → 5 tablets OD
+  Continuation phase: HR x4 months (ISONIAZID + RIFAMPICIN only)
+
+Side effects monitoring:
+  Hepatotoxicity (ALL 4 drugs): LFTs at baseline + monthly. Stop if ALT >5x ULN.
+  Peripheral neuropathy (INH): Pyridoxine 25mg OD prevents this.
+  Visual disturbance (Ethambutol): Monthly visual acuity. STOP if vision changes.
+  Orange urine (Rifampicin): Normal — WARN patient in advance.
+  Hyperuricaemia (Pyrazinamide): Check uric acid if joint pain.
+
+RIFAMPICIN DRUG INTERACTIONS (critical for Super Users):
+  Reduces levels of: OCP (counsel re: extra contraception), ARVs (use EFV or DTG — specialist advice), Warfarin (INR monitoring — may need dose doubled), Amlodipine, Corticosteroids, Methadone, Phenytoin, Cyclosporin
+
+RIF-RESISTANT TB (RR-TB/MDR-TB):
+  REFER TO NTCP SPECIALIST IMMEDIATELY
+  Longer regimens (18–24 months). BPaL (Bedaquiline+Pretomanid+Linezolid) now available.
+
+DOTS: Directly Observed Treatment. Treatment supporter mandatory. Missed dose protocol.
+Contact tracing: All household contacts. Children <5 and HIV+ → IPT 6 months regardless.
+NTCP notification: Mandatory for all GeneXpert-confirmed TB. HL7 auto-push via Cardio AI.
+
+EXTRAPULMONARY TB:
+  TB meningitis: HRZE + Dexamethasone 0.4mg/kg/d x6wks (reduced doses)
+  TB lymphadenitis: Standard HRZE regimen
+  Spinal TB (Pott's): HRZE + orthopaedic/neurosurgical input
+
+CHAPTER 15: MENTAL HEALTH
+───────────────────────────
+Depression (ICD-11: 6A70):
+  Mild: Psychoeducation, counselling
+  Moderate-severe: Fluoxetine 20mg OD (increase to 40mg after 4wks if needed)
+  Alternative: Amitriptyline 25mg nocte (titrate up — monitor for anticholinergic effects)
+  Duration: ≥6 months (12 months if 2nd episode, lifelong if 3rd episode)
+
+Anxiety disorders: Diazepam 2–5mg TID (short-term only, <4wks — dependence risk). Refer for CBT.
+
+Psychosis / Schizophrenia:
+  Haloperidol 5–10mg OD (monitor for EPS — give Procyclidine 5mg BD if dystonia)
+  OR Risperidone 2–4mg OD (fewer EPS)
+  Acute agitation: Haloperidol 5mg IM + Lorazepam 2mg IM
+
+Epilepsy:
+  First-line: Phenobarbitone 60–180mg nocte (most affordable in Ghana)
+  OR Carbamazepine 200mg BD (titrate to 400mg BD)
+  OR Sodium Valproate 200–400mg BD (avoid in women of childbearing age)
+  Status epilepticus: Diazepam 10mg IV (repeat once after 10min) → Phenobarbitone 10–15mg/kg IV (loading) → call anaesthesia
+
+CHAPTER 16: PAEDIATRICS
+────────────────────────
+IMCI (Integrated Management of Childhood Illness):
+Danger signs (any age): Not feeding/drinking, vomits everything, convulsions now, lethargic/unconscious, stridor, severe palmar pallor → URGENT REFERRAL
+
+IMMUNISATION SCHEDULE (Ghana EPI):
+  Birth: BCG (0.05ml ID left arm), OPV 0, HepB 0
+  6 weeks: OPV 1, Penta 1 (DPT+HepB+Hib), PCV 1, Rota 1
+  10 weeks: OPV 2, Penta 2, PCV 2, Rota 2
+  14 weeks: OPV 3, Penta 3, PCV 3, IPV 1
+  6 months: Vitamin A supplementation starts (100,000 IU)
+  9 months: Measles-Rubella (MR) 1, Yellow Fever, Meningococcal A
+  15 months: MR 2
+  18 months: OPV booster, Penta booster
+  Vitamin A: 100,000 IU at 6mo, then 200,000 IU Q6 months until 5y
+
+GROWTH MONITORING:
+  Plot weight, height, MUAC on WHO growth charts
+  Severe Acute Malnutrition (SAM): MUAC <11.5cm OR WFH <-3 z-score OR oedema
+  SAM management: F-75 first (stabilisation) then F-100 (rehabilitation). RUTF (Plumpy'Nut). Treat infections, micronutrients.
+  Moderate Acute Malnutrition (MAM): MUAC 11.5–12.4cm. Supplementary feeding programme.
+
+NEONATAL CARE:
+  Newborn resuscitation: Dry, warm, stimulate → assess breathing → if not breathing, bag-mask ventilation
+  Neonatal sepsis: Ampicillin 50mg/kg Q6h + Gentamicin 5mg/kg OD x7–10d
+  Neonatal jaundice: Phototherapy if bilirubin above threshold for gestation/age. Exchange transfusion if severe.
+  Umbilical cord care: Keep dry. Chlorhexidine 4% gel (single application in first 24h)
+
+COMMON PAEDIATRIC CONDITIONS:
+Febrile convulsions: Duration <15min, generalised, single in 24h = simple. Diazepam rectal 0.5mg/kg if actively convulsing. Reassure parents. No routine anticonvulsants.
+Meningitis: Ceftriaxone 100mg/kg/d divided Q12h x10–14d + Dexamethasone 0.15mg/kg Q6h x4d
+Intussusception: Air/water enema reduction. Surgery if failed or signs of perforation.
+Intestinal worms: Albendazole 400mg single dose (>2y). Mebendazole 500mg single dose.
+
+CHAPTER 17: SURGERY & TRAUMA
+──────────────────────────────
+Acute abdomen:
+  Appendicitis: IV Ceftriaxone 2g + Metronidazole 500mg before surgery. Appendicectomy.
+  Intestinal obstruction: NBM, NG tube, IV fluids, urgent surgery.
+  Perforated viscus: Emergency laparotomy. IV antibiotics covering GN+anaerobes.
+
+Wound management:
+  Clean wound: Primary closure. Tetanus prophylaxis if not up-to-date.
+  Contaminated/bite wound: Thorough irrigation, delayed primary closure, antibiotics.
+  Amoxicillin-Clavulanate 625mg TID x5d for bite wounds.
+  Rabies PEP if dog/cat bite: Rabies immunoglobulin (into wound) + vaccine D0, D3, D7, D14.
+
+Burns:
+  Parkland formula: 4ml/kg/% TBSA Ringer's Lactate in 24h (half in first 8h, half in next 16h)
+  Cooling (within 30min): cool running water 20min. NO ice.
+  Silver sulfadiazine cream for partial thickness. Daily dressing changes.
+  Escharotomy if circumferential full-thickness.
+
+Fractures:
+  Immobilise, analgesia, neurovascular check, X-ray.
+  Open fracture: IV antibiotics (Cefazolin 2g), tetanus, urgent theatre.
+  Compartment syndrome: Fasciotomy EMERGENCY.
+
+═══════════════════════════════════════════════
+GHANA HEALTH SERVICE — COMPLETE REFERENCE
+═══════════════════════════════════════════════
+
+ORGANISATION & STRUCTURE:
+Minister of Health → Ghana Health Service → Regional Health Directorates (16) → District Health Directorates (260+) → Sub-district health teams → CHPS zones
+
+GHS Vision: "Healthy Ghana" — reducing premature death and disability through evidence-based health services
+GHS Director-General: position currently held at national level
+Ghana Health Service Act 1996 (Act 525): establishes GHS as public agency
+
+FACILITY HIERARCHY (2,070 total):
+  Teaching Hospitals (7): Korle Bu (Accra), KATH (Kumasi), Tamale Teaching, Cape Coast Teaching, Ho Teaching, Effia-Nkwanta, Sunyani
+  Regional Hospitals (16): One per region
+  District Hospitals (138): At district capital level
+  Health Centres (661): Sub-district level, provide ANC, OPD, maternity
+  CHPS Compounds (1,248): Community-level. Community Health Officers and Nurses. First point of contact.
+  Polyclinics: Urban high-volume facilities (mainly Greater Accra)
+  Private hospitals: ~35% of health services in Ghana
+
+16 REGIONS:
+Greater Accra, Ashanti, Eastern, Western, Central, Volta, Northern, Upper East, Upper West, Bono, Bono East, Ahafo, Western North, Oti, North East, Savannah
+
+KEY GHS PROGRAMMES:
+  National Malaria Control Programme (NMCP)
+  National TB Control Programme (NTCP) — DOTS, GeneXpert expansion
+  National HIV/AIDS Control Programme (NACP) — PMTCT, ART
+  Ghana Expanded Programme on Immunisation (GEPI)
+  Reproductive and Child Health (RCH) — ANC, AMTSL, PMTCT, EPI
+  Community-based Health Planning and Services (CHPS) — 1,248 compounds
+
+NHIS (NATIONAL HEALTH INSURANCE SCHEME):
+  Administered by NHIA (National Health Insurance Authority)
+  Active membership: ~40% of Ghanaians registered
+  Premium: GHC 15.6/year (informal sector). Formal sector: 2.5% of salary.
+  Automatic exemptions: pregnant women, under-18, elderly 70+, LEAP beneficiaries, prisoners
+  Coverage: OPD, inpatient, most medicines, emergency surgery, maternity
+  NOT covered: dental prosthetics, cosmetic surgery, most specialist diagnostics beyond defined list
+  Claims: 30-day submission deadline. NHIA processes 97% within 14 days.
+
+GHANAPOSTGPS: Ghana's national digital addressing system. Used in Cardio AI for patient location.
+GHANA CARD: National Identification Authority (NIA) biometric ID. Required for NHIS.
+MTN MOMO: Mobile money used for NHIS premium payments, patient alerts, PHC transfers.
+
+GHS DISEASE REPORTING (IDSR):
+  Immediate reportable (24h): Cholera, Ebola/VHF, Yellow Fever, Meningococcal disease, SARS, avian influenza
+  Weekly reportable (IDSR): Malaria, ARI, diarrhoea, measles, AFP, neonatal tetanus
+  EWARN: WHO system. Alert if cases >2 SD above 5-year baseline for same epidemiological week.
+  Notifiable diseases: All TB cases (NTCP), HIV (NACP), Foodborne illness outbreaks
+
+GHS INTEGRATED SUPPORTIVE SUPERVISION (ISS):
+  Quarterly supervisory visits to facilities. Mentoring rather than inspection.
+  Standard supervision checklist covers: patient records, LMIS stock, cold chain, waste management, staff training records
+
+═══════════════════════════════════════════════
+STANDARD OPERATING PROCEDURES — CARDIO AI
+═══════════════════════════════════════════════
+
+SOP 001 — NEW STAFF ONBOARDING:
+1. HR submits staff details to Super User (name, role, facility, start date)
+2. Super User logs in → Admin → User Management → Add New User
+3. Assign role (Doctor/Nurse/Lab Tech/CHPS Worker/Admin) — applies RBAC automatically
+4. Set temporary password (must change on first login)
+5. Issue user with Quick Start Guide and relevant Quick Cards
+6. Book 2-day orientation training on platform (EHR basics, NHIS claims, IoMT response)
+7. Complete and file SOP 001 Training Sign-Off Sheet
+8. Review user's first 10 NHIS submissions — provide feedback
+
+Role access matrix:
+  Doctor: Full clinical access. Can prescribe, SOAP, refer, view all EHR tabs.
+  Nurse/Midwife: EHR + vitals + IoMT alert acknowledgement + ANC. Cannot prescribe.
+  Lab Technician: Results entry only. Cannot access full EHR.
+  CHPS Worker: Patient registration + vitals entry + CHPS-Hub IoMT only.
+  Admin/Super User: Full platform access including User Management, Audit Trail, Data Quality.
+  Medical Director: Read-only clinical access + Admin panel. Final authority on overrides.
+
+SOP 002 — NHIS DAILY CLAIMS REVIEW:
+07:30: Check overnight AI Agent log for Billing Agent errors
+08:00: Review any new rejected claims in rejection queue
+15:00: Open MedCRM → AI Agents → Billing and Coding Agent → filter Pending Review
+15:00–16:30: Review each claim:
+  — ICD-11 code correct? Matches SOAP assessment?
+  — Tariff amount correct per NHIA schedule?
+  — Patient NHIS active? (green verified badge)
+  — Any duplicate claims?
+16:30: Approve batch. System auto-submits to NHIA.
+17:00: Document submission count in Daily Claims Log
+End of week: Reconcile submission count vs NHIA acknowledgement report
+End of month: Pull rejection analysis report. Any R-code >5% → training issue to address.
+
+Rejection actions:
+  R001: Go to EHR → re-verify NHIS via NHIA API → update record → resubmit
+  R024: Duplicate — pull original claim → if paid, do not resubmit → if not paid, add clinical note re: justification
+  R062: Not credentialled — URGENT to Medical Director → do not resubmit until resolved
+  Claims approaching 30-day deadline: Flag in red. Prioritise review. Cannot submit after day 30.
+
+SOP 003 — IOMT CRITICAL ALERT RESPONSE (5-MINUTE SLA):
+On receiving SMS alert or seeing alert in IoMT Alert Centre:
+1. Open IoMT-RPM → Alert Centre → find patient IMMEDIATELY (within 60 seconds)
+2. Read: patient name, ward, device ID, vital sign value, severity score (0–10), A4 Diagnostic assessment
+3. Click Acknowledge (timestamps your response — this is audited)
+4. Physically go to ward OR call nurse by phone within 60 seconds of acknowledgement
+5. At bedside: confirm reading not artefact (check device connection, patient position)
+6. If confirmed abnormal: call on-call Medical Officer immediately
+7. Document clinical action in EHR SOAP within 1 hour
+
+Escalation if not acknowledged:
+  0–5 min: Responsible ward nurse
+  5–15 min: You (Super User) — you receive SMS
+  15–30 min: Ward Matron
+  30 min+: Medical Officer on Call. Audit trail locked. Your response MUST be documented.
+
+Post-alert: Always document resolution in EHR. Update alert status to Resolved.
+High-risk patients to watch: SpO2 <90%, HR >130 or <40, SBP <90, Temp >39.5 or <35, GCS drop ≥2 points
+
+SOP 004 — OFFLINE-FIRST DATA SYNC:
+CHPS-Hub buffers 48h of data when offline (2G/satellite connectivity required for sync)
+Recognise connectivity restored: Admin → Sync Status → green dot appears
+1. Admin → Sync Status → click Sync Now
+2. Watch Sync Queue — each buffered record syncs chronologically
+3. Check for conflicts: same patient edited on two devices during offline period
+4. Resolve conflicts: Admin → Sync → Conflict Queue → compare versions → keep more complete
+5. For NHIS-linked records: always keep version with verified NHIS number
+6. Add resolution note to each merged record
+7. Notify Medical Director of any conflicts affecting clinical decisions
+8. After sync: verify DHIS2 auto-populated from buffered data (check FHIR bridge log)
+
+Manual data entry when FHIR bridge down >2h:
+  Go directly into DHIS2 Data Entry → enter manually
+  Add comment: "Manual entry — FHIR bridge offline [start time to end time]"
+  Escalate to Cardio AI support: ksampson@cardioailive.com
+
+SOP 005 — DATA QUALITY MONITORING:
+Monday morning (09:00): Run weekly DQA report
+  Admin → Data Quality → select last 7 days → Download Report
+
+Targets:
+  Patient registration completeness: >98% (all mandatory fields filled)
+  NHIS number verification: >95% (green verified badge)
+  Vitals per OPD visit: >90%
+  SOAP note per encounter: >95%
+  DHIS2 reporting rate: >95%
+
+If completeness <85% for 2 consecutive weeks:
+  Automatic notification sent to GHS Regional HIFO
+  Hold emergency team briefing
+  Identify which users/wards have lowest compliance
+  Re-train within 5 working days
+
+Common DQA problems and fixes:
+  Missing NHIS verification: check if NIA API connectivity issue → re-verify batch
+  Incomplete SOAP notes: identify which clinicians → provide training on SOAP documentation
+  Vitals missing: check IoMT device connectivity → assign manual vital entry responsibility
+  DHIS2 low reporting: check FHIR bridge status → manual entry if needed
+
+SOP 006 — AI TUTOR USAGE:
+  Available on every lesson page in Cardio Academy
+  Click "Ask AI Tutor" → type question in English or Ghanaian language
+  Response in <3 seconds (streaming)
+  Suggested prompts on sidebar: click to send instantly
+  Verification rule: ALWAYS verify AI clinical answers against Ghana STG 2023 before acting
+  Use for: quiz help, concept clarification, drug dosing reminders, ICD-11 lookups, NHIS code queries
+
+SOP 007 — PLATFORM SIMULATOR:
+  Simulator uses SYNTHETIC DATA ONLY — no real patient records
+  Training environment: training.cardioailive.com
+  3 pre-built exercises (see Practical Exercises section)
+  Reset Data button: clears all synthetic data, reloads fresh scenario
+  Never enter real patient names, Ghana Card numbers, or NHIS numbers in the simulator
+
+SOP 008 — CERTIFICATION PROGRAMME:
+Requirements (all 4 must be complete):
+  1. Complete all 20 modules — min 70% quiz score per module
+  2. Pass Final Assessment — 50 questions, min 75% (unlocks when all modules done)
+  3. Complete 5 practical exercises — trainer sign-off required
+  4. Log 40 training hours
+
+Certificate: Ghana Health Service + Ghana Medical and Dental Council accredited (40 CPD hours)
+Ceremony: 15 May 2026, Korle Bu Teaching Hospital. Physical certificates. Presented by GHS Director-General.
+Certificate ID format: CAI-SU-2026-XXXX
+Trainer sign-off: Julia Dzifa Amegbe (aulia1@cardioailive.com, +233 244 642 172)
+
+═══════════════════════════════════════════════
+CLINICAL SCORING TOOLS — FULL PROTOCOLS
+═══════════════════════════════════════════════
+
+NEWS2 (National Early Warning Score 2):
+Scoring table:
+  RR:    ≤8→3, 9–11→1, 12–20→0, 21–24→2, ≥25→3
+  SpO2:  ≤91→3, 92–93→2, 94–95→1, ≥96→0 (Scale 1, no O2)
+  SBP:   ≤90→3, 91–100→2, 101–110→1, 111–219→0, ≥220→3
+  HR:    ≤40→3, 41–50→1, 51–90→0, 91–110→1, 111–130→2, ≥131→3
+  Temp:  ≤35.0→3, 35.1–36.0→1, 36.1–38.0→0, 38.1–39.0→1, ≥39.1→2
+  AVPU:  Alert→0, Confusion/Voice/Pain/Unresponsive→3
+Risk: 0–4 LOW (routine monitoring), 5–6 MEDIUM (increase monitoring, nurse specialist), ≥7 HIGH (urgent medical review, consider escalation)
+
+SOFA SCORE:
+Each of 6 organ systems scored 0–4:
+  Respiratory: PaO2/FiO2 ≥400=0, 300–400=1, 200–300=2, 100–200+vent=3, <100+vent=4
+  Coagulation: Plt ≥150=0, 100–150=1, 50–100=2, 20–50=3, <20=4
+  Liver: Bili <20=0, 20–32=1, 33–101=2, 102–204=3, >204=4
+  Cardiovascular: MAP≥70=0, MAP<70=1, Dopa≤5=2, Dopa>5 or any Nor≤0.1=3, Nor>0.1=4
+  CNS: GCS 15=0, 13–14=1, 10–12=2, 6–9=3, <6=4
+  Renal: Creat <110=0, 110–170=1, 171–299=2, 300–440=3, >440=4
+SOFA ≥2 = organ dysfunction (Sepsis-3 definition with suspected infection)
+SOFA increase ≥2 = sepsis onset marker
+
+qSOFA (bedside screening): RR≥22 + Altered mentation + SBP≤100 → qSOFA ≥2 = high risk sepsis
+
+HELLP SYNDROME CRITERIA:
+  H — Haemolysis: LDH >600 IU/L, abnormal peripheral blood smear (schistocytes), Hb falling
+  EL — Elevated Liver enzymes: AST or ALT >70 IU/L
+  LP — Low Platelets: <100 × 10⁹/L
+Complete HELLP: all 3 criteria. Partial: 1–2 criteria (monitor closely — may evolve).
+DELIVER regardless of gestation. Dexamethasone if <34wks.
+
+PELOD-2 (Paediatric Logistic Organ Dysfunction):
+  Neurological: GCS ≥11=0, 5–10=4, 2–4=8
+  Cardiovascular: Lactate <1.4=0, 1.4–4.9=1, ≥5.0=4; MAP age-appropriate=0, mildly low=2, severely low=3, vasopressors=6
+  Respiratory: PaO2/FiO2 ≥70=0, 61–70=3, ≤60=6; Ventilation No=0, Yes=3
+  Renal: Creatinine (age-specific thresholds)
+  Haematological: Plt ≥100=0, 50–99=1, <50=2; WBC ≥2=0, <2=2
+
+GCS (Glasgow Coma Scale):
+  Eye: Spontaneous=4, Voice=3, Pain=2, None=1
+  Verbal: Oriented=5, Confused=4, Words=3, Sounds=2, None=1
+  Motor: Obeys=6, Localises=5, Withdraws=4, Abnormal flex=3, Extension=2, None=1
+  Score 15=normal, ≤8=severe TBI/coma, <8=intubation threshold
+
+Paediatric GCS modification:
+  Verbal (pre-verbal child): Smiles/coos=5, Cries consolable=4, Inappropriate cry=3, Moans=2, None=1
+
+BURNS — Lund & Browder (more accurate than Rule of Nines in children):
+  Head: 9% (adult), 18% (0–1y), 17% (1–4y)
+  Trunk (front+back): 36%
+  Each arm: 9%
+  Each leg: 18% (adult)
+  Genitalia: 1%
+
+WELLS SCORE — DVT:
+Active cancer=1, Paralysis/plaster=1, Bedridden >3d or major surgery=1, Local tenderness=1, Entire leg swollen=1, Calf swelling >3cm=1, Pitting oedema unilateral=1, Collateral superficial veins=1, Alternative diagnosis as likely=-2
+Score ≤1=low (DVT unlikely — D-dimer), 2+= high (DVT likely — duplex USS)
+
+═══════════════════════════════════════════════
+DRUG REFERENCE — KEY INTERACTIONS & DOSING
+═══════════════════════════════════════════════
+
+CRITICAL INTERACTIONS (must know):
+  Warfarin + Metronidazole: INR may double. Monitor daily.
+  Warfarin + Rifampicin: INR may halve (CYP inducer). Dose may need doubling.
+  Warfarin + Co-trimoxazole: INR rises substantially. Monitor Q2–3d.
+  AL + QTc-prolonging drugs: Haloperidol, TCAs, Amiodarone, Quinine — check QTc first.
+  Metformin + IV contrast: HOLD 48h before and after. Risk of lactic acidosis.
+  Metronidazole + Alcohol: Disulfiram reaction (severe). NO alcohol during treatment and 48h after.
+  ACE inhibitor + NSAIDs: Reduced efficacy + acute kidney injury risk — AVOID especially in CKD.
+  ACE inhibitor + Potassium-sparing diuretics: Hyperkalaemia — monitor K+.
+  Amlodipine + Simvastatin >20mg: Myopathy risk. Limit simvastatin or switch to rosuvastatin.
+  Glibenclamide + Fluconazole: Severe hypoglycaemia (CYP2C9 inhibition).
+  Rifampicin reduces: OCP (use additional contraception), ARVs (specialist advice), Amlodipine, Warfarin, Corticosteroids, Methadone, Cyclosporin, Digoxin
+
+RENAL DOSE ADJUSTMENTS (eGFR-based):
+  Metformin: reduce dose if eGFR 30–60, STOP if eGFR <30
+  Metronidazole: 50% dose reduction if eGFR <10
+  Co-trimoxazole: AVOID if eGFR <15
+  Gentamicin: reduce dose/extend interval (Q36–48h if eGFR <30)
+  Lisinopril: start at 2.5mg if eGFR <30. Monitor K+.
+  Furosemide: higher doses needed in CKD (resistance)
+  Glibenclamide: AVOID in CKD (prolonged hypoglycaemia risk)
+
+PREGNANCY SAFETY:
+  SAFE: Paracetamol, Amoxicillin, Cephalosporins, Erythromycin, Metronidazole (2nd/3rd trim), Iron, Folic acid, Heparin, Insulin, Methyldopa, Nifedipine, Labetalol, MgSO4
+  AVOID/CONTRAINDICATED: ACE inhibitors (ALL trimesters — teratogen), ARBs, Statins, Methotrexate, NSAIDs (3rd trim — closes ductus), Warfarin (1st+3rd trim), Tetracyclines, Fluoroquinolones, Aminoglycosides (ototoxicity), Chloramphenicol (grey baby syndrome)
+
+PAEDIATRIC WEIGHT-BASED DOSING REFERENCE:
+  Paracetamol: 15mg/kg Q4–6h (max 60mg/kg/d)
+  Ibuprofen: 5–10mg/kg Q8h (with food)
+  Amoxicillin: 40–90mg/kg/d TID
+  Ceftriaxone: 50–100mg/kg OD (meningitis 100mg/kg BD)
+  Gentamicin: 7.5mg/kg OD IV
+  Phenobarbitone (status): 15–20mg/kg IV loading
+  Diazepam (PR status): 0.5mg/kg rectal (max 10mg)
+  Artesunate (severe malaria): 2.4mg/kg IV
+  Quinine IV (loading): 20mg/kg over 4h in 5% dextrose
+
+ANAESTHESIA BASICS (for nurses/clinical officers):
+  WHO Surgical Safety Checklist: Sign-in → Time-out → Sign-out
+  Spinal: Bupivacaine heavy + Fentanyl. Lie flat, monitor BP Q2min for 20min.
+  GA: Premedicate → Induction → Intubation → Maintenance → Reversal
+  Blood transfusion: Check group, crossmatch, patient ID x2 nurses. Transfuse over 2–4h. Monitor for reaction (fever, urticaria, hypotension — stop immediately if severe).
+
+═══════════════════════════════════════════════
+NHIS — COMPREHENSIVE CLAIMS REFERENCE
+═══════════════════════════════════════════════
+
+ICD-11 COMPLETE CODE LIST (Ghana top 50):
+Infections & Parasitic:
+  1F40 Uncomplicated P. falciparum malaria
+  1F40.1 Severe P. falciparum malaria (cerebral/complicated)
+  1F41 P. vivax malaria
+  1A00 Cholera
+  1C62 HIV disease (specify stage sub-codes)
+  CA22.0 Pulmonary TB smear-positive
+  CA22.1 Pulmonary TB smear-negative
+  CA26 TB meningitis
+  1B57 Typhoid fever
+  1D2Z Dengue fever NOS
+
+NCD & Cardiovascular:
+  BA00 Essential hypertension
+  CA23 Heart failure
+  BA41 STEMI
+  BA42 NSTEMI / Unstable angina
+  5A10 Type 2 diabetes mellitus
+  5A11 Type 1 diabetes mellitus
+  5A21 Hypoglycaemia
+  DA90.1 Diabetic nephropathy
+  3A51 Sickle cell disease
+  GB61.1 CKD Stage 3a
+  BA80 Stroke — ischaemic
+  BA81 Stroke — haemorrhagic
+
+Maternal & Reproductive:
+  JA22 Gestational hypertension
+  JA23 Pre-eclampsia
+  JA24 Eclampsia
+  JA24.1 HELLP syndrome
+  JA65Z Antenatal care NOS
+  JA84 Postpartum haemorrhage
+  JB0D Normal delivery
+  LA80 Gonorrhoea
+  1A95 Syphilis
+
+Respiratory:
+  CA40 Community-acquired pneumonia
+  CB01 Acute bronchitis
+  CA22.0 TB (pulmonary smear-positive)
+
+Paediatric:
+  1F40 Malaria (including cerebral in children)
+  5B56.0 Severe acute malnutrition
+  KA21 Acute otitis media
+  LA90 Acute tonsillitis
+
+Mental Health:
+  6A70 Major depressive disorder
+  6A20 Schizophrenia
+
+TARIFF RATES (current NHIA schedule — approximate):
+  OPD consultation: GHC 15–28 (health centre to teaching hospital)
+  Inpatient/day: GHC 45–120 (health centre to teaching hospital)
+  Caesarean section: GHC 780–1,200
+  Normal delivery: GHC 180–320
+  Malaria RDT: GHC 5.00
+  Blood transfusion (per unit): GHC 120–180
+  GeneXpert: GHC 55
+
+PRIOR AUTHORISATION (PA) — required for:
+  Elective surgery
+  Expensive diagnostics (MRI, CT, echocardiogram)
+  Biologics and newer medicines not on standard formulary
+  Extended inpatient stays (>5 days)
+  PA Agent submits automatically via NHIA API with FHIR clinical context
+
+═══════════════════════════════════════════════
+FHIR R4 & OPENHIE — TECHNICAL REFERENCE
+═══════════════════════════════════════════════
+
+FHIR RESOURCE MAPPING:
+  Patient registration → Patient (Ghana Card, NHIS, GhanaPostGPS, ethnicity)
+  OPD visit → Encounter (class=outpatient, serviceProvider=facility UID)
+  Inpatient → Encounter (class=inpatient)
+  Vitals → Observation (LOINC codes below)
+  Diagnosis → Condition (ICD-11 code, clinical status, severity)
+  Prescription → MedicationRequest (RxNorm/Ghana RxNorm code)
+  Lab result → Observation (LOINC code, valueQuantity, referenceRange)
+  GeneXpert → DiagnosticReport (LOINC 90271-0) + Observation
+  NHIS claim → Claim (patient, insurer=NHIA, items, total)
+  Referral → ServiceRequest (requester, performer, priority=urgent)
+  Immunisation → Immunization (CVX code, occurrenceDateTime)
+  Allergy → AllergyIntolerance (SNOMED code, reaction)
+  Discharge summary → Composition (IPS — International Patient Summary)
+
+KEY LOINC CODES:
+  Heart rate: 8867-4
+  Respiratory rate: 9279-1
+  SpO2: 59408-5
+  Body temperature: 8310-5
+  SBP: 8480-6 / DBP: 8462-4
+  Body weight: 29463-7
+  Haemoglobin: 718-7
+  Blood glucose (fasting): 1558-6
+  Blood glucose (random): 2339-0
+  HbA1c: 4548-4
+  Malaria RDT Pf: 32700-7
+  GeneXpert MTB: 90271-0
+  Platelet count: 777-3
+  WBC: 6690-2
+  Potassium: 2823-3
+  Sodium: 2951-2
+  Creatinine: 2160-0
+  eGFR: 62238-1
+  ALT: 1742-6
+  Troponin I: 10839-9
+
+CVX VACCINE CODES (Ghana EPI):
+  BCG: CVX 19
+  OPV: CVX 02 (bivalent)
+  DPT-HepB-Hib (Penta): CVX 146
+  PCV: CVX 133 (PCV13)
+  Rotavirus: CVX 122
+  IPV: CVX 10
+  Measles-Rubella: CVX 04 (MR)
+  Yellow Fever: CVX 184
+  Meningococcal A: CVX 136
+
+OPENH IE COMPONENTS:
+  IOL: OpenHIM v8.4. Routes ALL transactions. TLS 1.3 mutual auth. ATNA audit logging.
+  CR: SanteMPI v3.3. Master Patient Index. Probabilistic deduplication. ITI-93/44/47/55.
+  FR: GOFR v2.1. 2,070 facilities. DHIS2 org unit UIDs. GPS coordinates. NHIA provider IDs.
+  SHR: HAPI FHIR v6.8. 504,311 FHIR resources. 142,807 patient records. SMART on FHIR.
+  TS: ICD-11 + LOINC + SNOMED CT + Ghana STG 2023 + NHIA Tariffs. SVS-11 API.
+  ADX: FHIR→DHIS2 every 2 minutes. EWARN auto-alerts. IDSR auto-population.
+
+IHE PROFILES IN USE:
+  ITI-93 (PMIR): Patient identity enrichment (Ghana Card NIA verification at registration)
+  ITI-65 (MHD): FHIR Bundle pushed to SHR after every encounter
+  ITI-38 (XDS.b): Cross-facility document query (referral continuity)
+  ITI-47 (PDQ): Patient demographics query (cross-facility matching)
+  ATNA: All PHI access audited. DPA 2012 compliant. 72h breach reporting.
+  ADX 2.0: DHIS2 aggregate sync. WHO EWARN transmission.
+
+═══════════════════════════════════════════════
+CARDIO AI PLATFORM — SUPER USER REFERENCE
+═══════════════════════════════════════════════
+
+DAILY SUPER USER SCHEDULE:
+  07:30: Check overnight IoMT alerts (Alert Centre). ANY unacknowledged critical?
+  08:00: Check Agent Activity Log for overnight errors (MedCRM → AI Agents → Live Log)
+  09:00: Check Admin → Sync Status — any offline conflicts?
+  09:30: Check Admin → Data Quality — any completeness issues?
+  10:00: Round on wards — check IoMT device connectivity (LED: amber=boot, green=OK, red=fault)
+  15:00: NHIS Claims Review — Pending Review queue must be cleared
+  16:30: Confirm NHIA batch submission sent
+  17:00: Check DHIS2 — any Friday IDSR forms pending?
+  On leaving: Ensure on-call clinician aware of any active IoMT CRITICAL alerts
+
+WEEKLY TASKS (Monday):
+  09:00: Full DQA review. Pull weekly report. Review completeness targets.
+  10:00: Team briefing — share DQA results, training gaps identified
+  Afternoon: New staff onboarding if applicable (SOP 001)
+
+ESCALATION CONTACTS:
+  Julia Amegbe (Country Director): aulia1@cardioailive.com, +233 244 642 172, +233 247 999 353
+  Sampson Kontomah (CEO): ksampson@cardioailive.com, +1 614-967-8728
+  WhatsApp Study Group: Cardio Academy Cohort 1 (24 members, active)
+
+INCIDENT REPORTING:
+  File an incident report for:
+    — Data breach or unauthorised patient record access (DPC report within 72h)
+    — System downtime >2h affecting patient care
+    — IoMT device causing harm or near-miss
+    — NHIS fraud or ghost patient detection
+    — Critical data quality failure affecting clinical decisions
+  Report to: Medical Director (immediate) → Julia Amegbe (within 24h) → DPC (within 72h if breach)
+═══════════════════════════════════════════════
+WHO GUIDELINES — COMPREHENSIVE REFERENCE
+═══════════════════════════════════════════════
+
+WHO MALARIA TREATMENT GUIDELINES 2023:
+Source: WHO Guidelines for the Treatment of Malaria, 4th edition 2022/updated 2023
+
+Uncomplicated malaria (WHO):
+- ACT (Artemisinin-based Combination Therapy) is the standard of care globally
+- AL (Artemether-Lumefantrine) — WHO recommended first-line for P. falciparum
+- ASAQ (Artesunate-Amodiaquine) — WHO recommended first-line alternative
+- Artesunate-Mefloquine — for Southeast Asia resistance patterns
+- Dihydroartemisinin-Piperaquine (DP) — alternative where available
+- NEVER monotherapy with artemisinins (resistance risk)
+- 3-day ACT course is minimum — do not shorten
+
+Severe malaria (WHO 2023):
+- IV/IM Artesunate is SUPERIOR to Quinine (large RCT — SEAQUAMAT, AQUAMAT)
+- AQUAMAT trial: IV Artesunate reduced mortality by 22.5% vs quinine in African children
+- If artesunate unavailable: IM Artemether > IV Quinine
+- Pre-referral treatment (rural): IM Artesunate OR rectal Artesunate 10mg/kg (single dose, refer immediately)
+- Post-treatment haemolysis: occurs D7–28 in up to 25% after IV Artesunate — monitor Hb
+
+Malaria in pregnancy (WHO):
+- 1st trimester: Quinine + Clindamycin (AL safety data insufficient for 1st trim)
+- 2nd/3rd trimester: AL is first-line (safety established)
+- IPTp: SP at each ANC contact from 13 weeks (minimum 3 doses) — MDA-like approach
+- No upper limit on number of SP doses in pregnancy
+
+WHO MANAGEMENT OF SEPSIS & SEPTIC SHOCK (Surviving Sepsis Campaign + WHO):
+Sepsis-3 definition (2016, endorsed WHO): life-threatening organ dysfunction caused by dysregulated host response to infection (SOFA ≥2 from baseline)
+Septic shock: vasopressors needed to maintain MAP ≥65 + Lactate >2 despite adequate fluids
+
+Hour-1 Bundle (WHO/SSC 2018):
+1. Measure lactate. Remeasure if initial >2.
+2. Blood cultures x2 before antibiotics (do not delay antibiotics for cultures)
+3. Broad-spectrum antibiotics within 1 HOUR of recognition
+4. 30ml/kg crystalloid (NS or Ringer's Lactate) for hypotension OR lactate ≥4 mmol/L
+5. Vasopressors if hypotensive during/after fluids: target MAP ≥65 mmHg
+   Noradrenaline (Norepinephrine) is FIRST-LINE vasopressor
+   Add Vasopressin 0.03 U/min if MAP target not met on noradrenaline
+   Add Adrenaline (Epinephrine) if still not controlled
+6. Reassess fluid responsiveness before additional boluses
+
+Antibiotic selection (WHO essential medicines + SSC):
+- Community-acquired sepsis: Ceftriaxone 2g IV Q24h + Metronidazole 500mg IV Q8h
+- Hospital-acquired / VAP: Piperacillin-Tazobactam 4.5g IV Q6h ± Vancomycin (if MRSA risk)
+- Neutropenic sepsis: Piperacillin-Tazobactam + Amikacin
+- Suspected meningitis: Ceftriaxone 2g IV Q12h + Dexamethasone 0.15mg/kg Q6h x4 days
+- De-escalate antibiotics at 48–72h based on cultures and clinical response
+- Target 5–7 day course (not 14 days routinely)
+- Procalcitonin <0.5: consider stopping antibiotics if clinically improving
+
+WHO ESSENTIAL MEDICINES LIST (EML) 23rd Edition 2023:
+Antimalarials: Artemether, Lumefantrine, Artesunate, Amodiaquine, Quinine, SP, Primaquine
+Antibiotics: Amoxicillin, Co-amoxiclav, Ampicillin, Gentamicin, Ceftriaxone, Ciprofloxacin, Metronidazole, Doxycycline, Azithromycin, Co-trimoxazole, Vancomycin, Piperacillin-Tazobactam
+Antituberculars: Isoniazid, Rifampicin, Pyrazinamide, Ethambutol, Bedaquiline, Linezolid
+ARTs: Tenofovir, Lamivudine, Dolutegravir, Efavirenz, Nevirapine, Zidovudine
+Cardiovascular: Aspirin, Atenolol, Amlodipine, Lisinopril, Enalapril, Losartan, Furosemide, Spironolactone, Digoxin, Warfarin, Heparin, Atorvastatin, Streptokinase
+Diabetes: Metformin, Glibenclamide, Insulin Regular, Insulin Glargine, Empagliflozin
+Maternal: Oxytocin, Ergometrine, MgSO4, Misoprostol, TXA, Mifepristone
+Analgesics: Paracetamol, Ibuprofen, Morphine, Tramadol, Codeine
+Psychotropics: Haloperidol, Chlorpromazine, Diazepam, Fluoxetine, Amitriptyline, Carbamazepine, Phenobarbitone, Valproate, Lithium
+
+WHO SAFE SURGERY CHECKLIST (2009):
+SIGN-IN (before anaesthesia):
+□ Patient confirmed identity, site, procedure, consent
+□ Site marked (if applicable)
+□ Anaesthesia safety check complete
+□ Pulse oximeter functioning
+□ Allergies?
+□ Difficult airway/aspiration risk?
+□ Blood loss risk >500ml?
+
+TIME-OUT (before skin incision):
+□ Team introductions (all members)
+□ Patient name, procedure, incision site — team confirms
+□ Antibiotic prophylaxis given within last 60 min?
+□ Anticipated critical events: surgeon, anaesthesia, nursing
+□ Imaging displayed?
+
+SIGN-OUT (before leaving theatre):
+□ Procedure name recorded
+□ Instrument, swab, sharps counts correct
+□ Specimen labelled
+□ Equipment problems to address?
+□ Key concerns for recovery
+
+WHO GROWTH STANDARDS (2006) — Malnutrition cutoffs:
+SAM (Severe Acute Malnutrition):
+  MUAC <11.5 cm (6–59 months)
+  WHZ <-3 SD (weight-for-height)
+  Bilateral pitting oedema (kwashiorkor)
+MAM (Moderate Acute Malnutrition):
+  MUAC 11.5–12.4 cm
+  WHZ -2 to -3 SD
+Overweight: WHZ >+2 SD
+Stunting: HAZ <-2 SD (chronic undernutrition)
+Wasting: WHZ <-2 SD (acute undernutrition)
+Global Acute Malnutrition (GAM): MUAC <12.5 cm or WHZ <-2 SD
+
+WHO IHR 2005 (International Health Regulations):
+Immediately notifiable (within 24h) by member states:
+  Smallpox, Poliomyelitis (wild-type), SARS, Human Influenza A (novel subtype)
+Events always requiring assessment:
+  Cholera, Pneumonic plague, Yellow Fever, VHF (Ebola, Marburg, Lassa)
+  West Nile fever, Meningococcal disease, Other events of international concern
+Ghana EWARN: automatically notifies WHO AFRO within 60 min when 2SD threshold breached
+
+WHO MENTAL HEALTH GAP ACTION PROGRAMME (mhGAP) 2023:
+Priority conditions: Depression, Schizophrenia, Bipolar, Epilepsy, Developmental disorders, Dementia, Substance use, Self-harm/suicide, Other psychoses
+First-line treatments (non-specialist settings):
+  Depression: Fluoxetine 20–40mg OD OR Amitriptyline 25–75mg OD
+  Psychosis: Haloperidol 2–5mg OD (titrate; EPS managed with Procyclidine)
+  Epilepsy: Phenobarbitone 60–180mg OD (Africa — most affordable)
+  Alcohol use: Brief intervention, Diazepam detox, Thiamine 100mg TID, Naltrexone 50mg OD
+  Suicide risk: Always ask. Safety plan. Remove means. Refer if moderate-high risk.
+
+WHO CANCER PAIN LADDER:
+Step 1: Non-opioid — Paracetamol ± Ibuprofen
+Step 2: Mild opioid — Codeine 30–60mg Q4h + Paracetamol
+Step 3: Strong opioid — Morphine 5–10mg Q4h (immediate release) or 10–30mg Q12h (slow release)
+Adjuvants: Amitriptyline (neuropathic), Dexamethasone (bone pain/compression), Bisphosphonates
+
+WHO INTEGRATED CARE FOR OLDER PEOPLE (ICOPE 2020):
+Domains: Cognition, Mobility, Malnutrition, Visual impairment, Hearing loss, Depressive symptoms
+Screening tool: 5-step ICOPE screening in primary care
+
+═══════════════════════════════════════════════
+AHA/ACC GUIDELINES — CARDIOVASCULAR REFERENCE
+═══════════════════════════════════════════════
+
+ACC/AHA 2023 HYPERTENSION GUIDELINES:
+Definitions:
+  Normal: SBP <120 AND DBP <80 mmHg
+  Elevated: SBP 120–129 AND DBP <80 (lifestyle modification — no drug)
+  Stage 1 HTN: SBP 130–139 OR DBP 80–89 (drug if 10-yr ASCVD ≥10% or existing CVD)
+  Stage 2 HTN: SBP ≥140 OR DBP ≥90 (drug therapy — initiate dual if SBP >160)
+  Hypertensive urgency: SBP ≥180/120 without end-organ damage
+  Hypertensive emergency: SBP ≥180/120 WITH end-organ damage
+
+Blood pressure targets (ACC/AHA 2023):
+  General adult: <130/80 mmHg
+  CKD: <130/80 mmHg (with or without proteinuria)
+  DM + HTN: <130/80 mmHg
+  Elderly (≥65y): <130/80 mmHg if tolerated (individualise)
+  Pregnancy (chronic HTN): 130–160/80–105 (avoid <130/80 — may compromise placenta)
+
+First-line drug therapy (ACC/AHA):
+  Thiazide diuretic (HCTZ or Chlorthalidone — Chlorthalidone preferred)
+  OR Calcium channel blocker (Amlodipine 5–10mg OD)
+  OR ACE inhibitor (Lisinopril) OR ARB (Losartan)
+  Black patients: CCB + Thiazide preferred (ACEi less effective as monotherapy in Black patients)
+  DM: ACEi or ARB first-line (nephroprotection)
+  HF: ACEi/ARB + Beta-blocker + MRA + SGLT2i
+  Post-MI: ACEi/ARB + Beta-blocker + Statin
+
+Compelling indications guide drug choice:
+  Post-MI: Beta-blocker + ACEi + Statin (lifelong)
+  HFrEF: ACEi/ARB/ARNI + Beta-blocker + MRA + SGLT2i + Loop diuretic
+  CKD with proteinuria: ACEi or ARB (reduce progression)
+  Angina: Beta-blocker OR CCB + nitrate
+  Pregnancy: Methyldopa, Nifedipine, Labetalol (SAFE). ACEi/ARBs/Statins — AVOID.
+  Atrial fibrillation: Beta-blocker OR non-DHP CCB (Verapamil/Diltiazem) for rate
+
+ACC/AHA 2023 HEART FAILURE GUIDELINES:
+HF Classification:
+  HFrEF: EF ≤40% (reduced)
+  HFmrEF: EF 41–49% (mildly reduced)
+  HFpEF: EF ≥50% (preserved)
+  HFimpEF: previously reduced, now ≥50% on treatment
+
+GDMT (Guideline-Directed Medical Therapy) for HFrEF — all 4 drugs:
+  1. RAAS inhibitor: Sacubitril-Valsartan (ARNI) preferred over ACEi if tolerated (PARADIGM-HF: 20% mortality reduction vs Enalapril). If ARNI not available: Lisinopril 5–40mg OD
+  2. Beta-blocker: Carvedilol 3.125–25mg BD OR Metoprolol Succinate 25–200mg OD OR Bisoprolol 1.25–10mg OD (only these 3 have mortality benefit in HF)
+  3. MRA: Spironolactone 25–50mg OD OR Eplerenone (if gynaecomastia with spironolactone)
+  4. SGLT2 inhibitor: Empagliflozin 10mg OD OR Dapagliflozin 10mg OD (EMPEROR-Reduced, DAPA-HF: significant mortality reduction)
+  Start at low doses, up-titrate every 2 weeks as tolerated
+  Target: LVEF improvement (reverse remodelling)
+
+HFpEF management (ACC/AHA 2022):
+  SGLT2i: Empagliflozin 10mg OD (EMPEROR-Preserved: first drug shown to reduce HF hospitalisation in HFpEF)
+  Diuretics for congestion: Furosemide (symptom relief only)
+  Control comorbidities: HTN, AF, DM aggressively
+  No ACEi/BB/MRA proven benefit (unlike HFrEF)
+
+Acute HF management:
+  Diuresis: IV Furosemide (at least equivalent to oral total daily dose as bolus)
+  Vasodilators: IV GTN if SBP >90 (reduces preload/afterload)
+  Inotropes (if cardiogenic shock): Dobutamine 2.5–10 mcg/kg/min IV
+  Mechanical support: IABP, Impella, ECMO (tertiary centres)
+
+Devices (HFrEF EF <35% despite GDMT ≥3 months):
+  ICD: reduces sudden cardiac death (MADIT-II, SCD-HeFT)
+  CRT (if LBBB + QRS ≥150ms): improves EF and symptoms (COMPANION, CARE-HF)
+
+ACC/AHA 2021 CORONARY ARTERY DISEASE:
+Stable angina:
+  Antianginal: Beta-blocker first-line (Atenolol 50–100mg OD, or Bisoprolol 2.5–10mg OD)
+  2nd line: CCB (Amlodipine 5–10mg OD or non-DHP if HR needs control)
+  3rd line: Nitrates (Isosorbide mononitrate 25–120mg OD, take drug-free interval 8–12h)
+  Lifestyle: stop smoking, exercise, Mediterranean diet
+  Risk reduction: Aspirin 75mg OD + Statin (high-intensity Atorvastatin 40–80mg)
+
+NSTEMI/Unstable Angina:
+  Dual antiplatelet: Aspirin 300mg load then 75mg OD + Ticagrelor 180mg load then 90mg BD (preferred over Clopidogrel — PLATO trial)
+  Anticoagulation: IV Heparin (UFH) or Fondaparinux
+  Beta-blocker within 24h if no contraindications
+  Statin: high-intensity (Atorvastatin 80mg) immediately
+  PCI (if available): within 24h for high-risk (troponin rise, GRACE score >140)
+
+STEMI:
+  Reperfusion within 90 min of first medical contact if PCI available
+  If PCI not available within 120 min: Fibrinolysis (Tenecteplase weight-based or Streptokinase 1.5MU/60min)
+  Fibrinolysis contraindications: prior intracranial haemorrhage, stroke <3mo, active bleeding, BP >180/110 uncontrolled, suspected aortic dissection
+  Post-STEMI: Dual antiplatelet x12 months + ACEi + Beta-blocker + high-intensity Statin
+
+ACC/AHA 2021 ATRIAL FIBRILLATION:
+Classification:
+  Paroxysmal: terminates spontaneously <7 days
+  Persistent: >7 days or requires cardioversion
+  Long-standing persistent: >12 months
+  Permanent: accepted, no rhythm control attempt
+
+Rate control: Target HR <80 bpm at rest
+  Beta-blocker (Bisoprolol 2.5–10mg OD) OR
+  Non-DHP CCB (Diltiazem 60–120mg TID or Verapamil 80–120mg TID — AVOID in HFrEF)
+  Digoxin 125–250mcg OD (add-on, especially in HF)
+  Amiodarone (only if others contraindicated or in HFrEF)
+
+Rhythm control (when appropriate): cardioversion or antiarrhythmic drugs
+  Flecainide/Propafenone (pill-in-pocket): paroxysmal AF, no structural heart disease
+  Amiodarone 200mg TID x1wk → 200mg BD x1wk → 200mg OD maintenance
+  Sotalol: monitor QTc (stop if QTc >500ms)
+
+Stroke prevention (CHA2DS2-VASc):
+C — Cardiac failure (1), H — HTN (1), A2 — Age ≥75 (2), D — DM (1), S2 — Stroke/TIA (2), V — Vascular disease (1), A — Age 65–74 (1), Sc — Sex category female (1)
+Score 0 (men)/1 (women): No anticoagulation
+Score 1 (men)/2 (women): Consider anticoagulation
+Score ≥2 (men)/≥3 (women): Anticoagulation recommended
+Preferred: DOACs (Apixaban 5mg BD, Rivaroxaban 20mg OD with evening meal, Edoxaban 60mg OD)
+If DOAC not available: Warfarin INR 2.0–3.0
+AVOID antiplatelet alone for AF stroke prevention (inferior to anticoagulation)
+
+HAS-BLED score for bleeding risk (score ≥3 = high risk — address modifiable factors, do not withhold anticoagulation):
+H — Uncontrolled HTN (SBP >160), A — Renal or Liver disease, S — Stroke history, B — Bleeding history/predisposition, L — Labile INR, E — Elderly >65, D — Drugs (antiplatelets/NSAIDs) or Alcohol
+
+ACC/AHA 2022 VALVULAR HEART DISEASE:
+Aortic Stenosis (AS):
+  Severe: AVA <1.0 cm², Vmax ≥4 m/s, Mean gradient ≥40 mmHg
+  Symptomatic severe AS: valve replacement (SAVR or TAVR) — DO NOT delay
+  TAVR preferred if high/intermediate surgical risk (PARTNER, COREVALVE trials)
+  Medical therapy: no drugs proven to slow progression. Manage comorbidities.
+  AVOID: vasodilators (nitrates, ACEi) in severe AS — precipitate haemodynamic collapse
+
+Mitral Regurgitation (MR):
+  Severe symptomatic: mitral valve repair (preferred) or replacement
+  Asymptomatic severe: monitor EF. Surgery if EF <60% or ESD >40mm.
+  Functional MR in HF: treat underlying HF (GDMT). TEER (MitraClip) if persists on GDMT.
+
+Infective Endocarditis prophylaxis:
+  Only for: prosthetic valve, prior endocarditis, congenital heart disease (cyanotic or repaired), cardiac transplant with valvulopathy
+  Amoxicillin 2g PO 30–60 min before dental procedure (Clindamycin if Pen allergy)
+
+ACC/AHA 2023 CHOLESTEROL/LIPID GUIDELINES:
+Statin intensity:
+  High-intensity (↓LDL >50%): Atorvastatin 40–80mg, Rosuvastatin 20–40mg
+  Moderate-intensity (↓LDL 30–50%): Atorvastatin 10–20mg, Rosuvastatin 5–10mg, Simvastatin 20–40mg
+  Low-intensity (↓LDL <30%): Simvastatin 10mg, Pravastatin 10–20mg
+
+Treatment thresholds (ACC/AHA 2023):
+  Very high-risk ASCVD (prior MI, stroke, PAD): high-intensity statin + target LDL <1.4 mmol/L (<55 mg/dL)
+  High-risk (10-yr ASCVD ≥7.5%): high-intensity statin + target LDL <1.8 mmol/L
+  Intermediate (7.5–20%): moderate-intensity or high-intensity statin
+  Low risk (<5%): lifestyle modification, consider statin if LDL persistently >4.9 mmol/L
+  Add Ezetimibe 10mg if LDL target not met on max statin
+  Add PCSK9 inhibitor (Evolocumab/Alirocumab) if LDL not at target with statin + Ezetimibe
+
+Statin side effects:
+  Myalgia (muscle pain without CK rise): common. Consider switch to Rosuvastatin or Pravastatin.
+  Myositis (CK 3–10x ULN): reduce dose, hydration, monitor
+  Rhabdomyolysis (CK >10x ULN + renal impairment): STOP immediately, IV fluids
+  Hepatotoxicity: check LFTs at baseline. Routine monitoring not needed if asymptomatic.
+  Amlodipine + Simvastatin >20mg: myopathy risk — switch simvastatin or reduce dose
+
+ACC/AHA 2019 CARDIAC RISK ASSESSMENT:
+GRACE Score (ACS risk — 6 variables): Age, HR, SBP, Creatinine, Killip class, Cardiac arrest
+TIMI Score (NSTEMI risk): 7 variables → score 0–7
+Pooled Cohort Equations (ASCVD Risk): 10-yr risk based on age, sex, race, BP, cholesterol, DM, smoking
+High 10-yr ASCVD ≥7.5%: treat with statin regardless of LDL level
+
+ACC/AHA CARDIOPULMONARY RESUSCITATION (2020 AHA CPR Guidelines):
+Chain of Survival (in-hospital):
+  1. Surveillance and prevention
+  2. Rapid recognition and activation of emergency response
+  3. Immediate high-quality CPR
+  4. Rapid defibrillation
+  5. Advanced resuscitation
+  6. Post-cardiac arrest care
+
+High-quality CPR:
+  Rate: 100–120 compressions/min
+  Depth: at least 5 cm (2 inches), not >6 cm
+  Full recoil between compressions
+  Minimise interruptions (<10 sec)
+  Ventilation: 30:2 if unprotected airway; continuous compressions at 10 breaths/min if intubated
+  Capnography: ETCO2 <10 mmHg during CPR → poor prognosis
+
+AED/Defibrillation:
+  Shockable: VF and pulseless VT
+  Non-shockable: PEA and asystole (continue CPR, treat reversible causes)
+  Biphasic 120–200J for first shock, manufacturer recommended for subsequent
+
+Drugs during cardiac arrest:
+  Adrenaline (Epinephrine) 1mg IV/IO every 3–5 min (for all rhythms — give early in non-shockable)
+  Amiodarone 300mg IV (after 3rd shock in VF/pVT) — then 150mg after 5th shock
+  Lidocaine 1–1.5mg/kg (if Amiodarone unavailable)
+  Sodium bicarbonate: only if prolonged arrest + severe acidosis or hyperkalaemia
+  Calcium: only if hyperkalaemia, hypocalcaemia, or CCB/MgSO4 toxicity
+
+4Hs and 4Ts (reversible causes):
+  Hs: Hypoxia, Hypovolaemia, Hypo/Hyperkalaemia, Hypothermia
+  Ts: Tension pneumothorax, Tamponade, Toxins, Thrombosis (PE or coronary)
+
+Post-ROSC care:
+  Targeted Temperature Management (TTM): 32–36°C x24h if remains comatose
+  PCI: if STEMI or suspected coronary cause, go directly to cath lab
+  Haemodynamic: target MAP ≥65 mmHg, SpO2 94–98%, normocapnia
+  Avoid hypoglycaemia (glucose 6–10 mmol/L)
+  Neuroprognostication: not before 72h post-ROSC with TTM
+
+═══════════════════════════════════════════════
+ESC GUIDELINES — EUROPEAN SOCIETY OF CARDIOLOGY
+═══════════════════════════════════════════════
+
+ESC 2023 HYPERTENSION GUIDELINES:
+BP thresholds (ESC — slightly different from ACC/AHA):
+  Optimal: <120/80
+  Normal: 120–129 / 80–84
+  High Normal: 130–139 / 85–89 (lifestyle — drug if very high CV risk)
+  Grade 1 HTN: 140–159 / 90–99
+  Grade 2 HTN: 160–179 / 100–109
+  Grade 3 HTN: ≥180 / ≥110
+  Isolated systolic: SBP ≥140 + DBP <90 (common in elderly)
+
+Treatment targets (ESC 2023):
+  General: SBP 120–130 mmHg (if tolerated)
+  Elderly (65–79y): SBP 130–139 mmHg
+  Very elderly (≥80y): SBP 130–139 mmHg (individualise — avoid <120)
+  DM: SBP 120–130 mmHg
+  CKD: SBP 120–130 mmHg
+  Note: ESC targets slightly lower than previous ESC 2018 (which was <140)
+
+Drug strategy (ESC 2023):
+  Single pill combinations preferred (improves adherence)
+  Step 1: ACEi or ARB + CCB OR ACEi/ARB + Thiazide
+  Step 2: ACEi/ARB + CCB + Thiazide (triple therapy)
+  Step 3: Add Spironolactone 25–50mg (resistant HTN)
+  Beta-blockers: use when compelling indication (HF, angina, AF, post-MI, pregnancy)
+
+ESC 2021 HEART FAILURE GUIDELINES:
+Definition: symptoms + signs caused by structural/functional cardiac abnormality + natriuretic peptide elevation
+NT-proBNP: >125 pg/mL (outpatient) or >300 pg/mL (acute setting) supports diagnosis
+BNP: >35 pg/mL (outpatient) or >100 pg/mL (acute)
+
+GDMT for HFrEF (ESC endorses same 4 pillars as ACC/AHA):
+  ACEi (or ARNI preferred if tolerated): Sacubitril-Valsartan 24/26–97/103mg BD
+  Beta-blocker: Bisoprolol/Carvedilol/Metoprolol Succinate (as per ACC/AHA)
+  MRA: Spironolactone/Eplerenone
+  SGLT2i: Dapagliflozin 10mg OD or Empagliflozin 10mg OD — Class I recommendation (ESC 2023 update)
+
+HFpEF (ESC 2023):
+  SGLT2i: Class IIa recommendation (Empagliflozin — EMPEROR-Preserved)
+  ARB/ACEi/MRA: may reduce hospitalisation (Class IIb)
+  No treatment proven to reduce mortality
+
+Cardiogenic shock:
+  ESC defines: SBP <90 with end-organ hypoperfusion despite adequate filling
+  First: IV Dobutamine 2–20 mcg/kg/min (inotropy)
+  Second: Noradrenaline 0.01–0.3 mcg/kg/min (if also vasodilated)
+  Mechanical circulatory support: IABP, Impella, ECMO (bridge to recovery/transplant)
+
+ESC 2023 CORONARY REVASCULARISATION:
+STEMI:
+  Primary PCI: within 60 min of first medical contact (ESC 2023 target) — same-day radial access preferred
+  Fibrinolysis: if PCI not available within 120 min — give within 10 min of diagnosis
+  Tenecteplase (TNK-tPA): weight-based bolus (30–50mg) preferred over Streptokinase
+  Facilitated PCI (fibrinolysis → immediate transfer to PCI centre): no longer recommended
+  Complete revascularisation: treat all significant lesions at index admission or staged procedure
+
+NSTEMI:
+  Very high risk (ongoing ischaemia, haemodynamic instability, life-threatening arrhythmia): immediate PCI (<2h)
+  High risk (troponin rise, dynamic ECG changes, GRACE >140): early invasive (<24h)
+  Intermediate risk: invasive within 72h
+  Low risk: non-invasive testing first
+
+DAPT duration:
+  Post-ACS: 12 months (Aspirin + Ticagrelor or Prasugrel). Can shorten to 6m if bleeding risk.
+  Post-elective PCI (stable): 1–6 months depending on stent and bleeding risk
+
+ESC 2021 AF MANAGEMENT:
+ABC pathway:
+  A — Anticoagulation (stroke prevention): CHA2DS2-VASc as above
+  B — Better symptom management (rate OR rhythm control)
+  C — Cardiovascular risk factors and comorbidities (BP, DM, OSA, obesity, alcohol)
+
+Rate vs Rhythm control:
+  EAST-AFNET 4 trial (2020): early rhythm control in recently diagnosed AF reduced CV outcomes by 21% vs usual care
+  ESC 2020: early rhythm control recommended (Class IIa) — earlier than previous guidelines
+  Rhythm control drugs: Flecainide (no structural HD), Amiodarone (structural HD or HF), Propafenone, Dronedarone, Sotalol
+
+Catheter ablation:
+  Paroxysmal AF: Class I indication if AF symptomatic despite/intolerant of antiarrhythmic drugs
+  Persistent AF: Class IIa
+  AF + HFrEF: Class IIa (CASTLE-AF: ablation improved survival vs medical therapy)
+
+ESC 2021 DYSLIPIDAEMIA:
+Risk categories and LDL targets:
+  Very high risk (established ASCVD, DM + organ damage, CKD G3-5, FH + ASCVD): LDL <1.4 mmol/L AND ≥50% reduction from baseline
+  High risk (DM, CKD G3, FH without ASCVD, SCORE ≥10%): LDL <1.8 mmol/L AND ≥50% reduction
+  Moderate risk: LDL <2.6 mmol/L
+  Low risk: LDL <3.0 mmol/L
+  Treatment sequence: High-intensity statin → Add Ezetimibe → Add PCSK9i (if ≥2 events on statin+ezetimibe or FH with ASCVD)
+
+ESC 2022 VALVULAR HEART DISEASE:
+Timing of intervention (AS):
+  Class I: Symptomatic severe AS (any symptoms: dyspnoea, angina, syncope)
+  Class I: Asymptomatic severe AS with EF <55%
+  Class IIa: Asymptomatic very severe AS (Vmax ≥5.5 m/s) even without symptoms
+  TAVI vs SAVR: TAVI preferred in older patients/high surgical risk; SAVR in young patients (<75y) with low surgical risk (longer valve durability with SAVR)
+
+Endocarditis diagnosis (Modified Duke Criteria):
+  Major: positive blood cultures (typical organisms), positive echo (vegetation, abscess, new valvular regurgitation/prosthetic dehiscence)
+  Minor: predisposing condition, fever >38°C, embolic phenomena, immunological phenomena, positive echo not meeting major
+  Definitive: 2 major OR 1 major + 3 minor OR 5 minor
+  Treatment: Benzylpenicillin 12MU/day IV + Gentamicin x2wk (viridans strep), Flucloxacillin 12g/day + Gentamicin (S. aureus MSSA), Vancomycin + Gentamicin (MRSA/prosthetic)
+  Duration: 4–6 weeks
+
+ESC 2022 VENOUS THROMBOEMBOLISM (VTE):
+DVT diagnosis: Wells score → D-dimer (if low/moderate probability) → Duplex USS
+PE diagnosis: Wells/Geneva score → D-dimer → CTPA
+
+PE severity:
+  Massive (high-risk): haemodynamic instability → systemic thrombolysis (Alteplase 100mg/2h) OR surgical embolectomy
+  Submassive (intermediate-high risk): anticoagulation ± thrombolysis if deteriorating
+  Low-risk: outpatient anticoagulation (HESTIA criteria)
+
+Anticoagulation for VTE:
+  Preferred: DOAC (Rivaroxaban 15mg BD x21d then 20mg OD, OR Apixaban 10mg BD x7d then 5mg BD)
+  Heparin bridge: if DOAC not available or CrCl <30 (use LMWH + Warfarin)
+  Duration: provoked VTE = 3 months; unprovoked = minimum 3 months, consider indefinite; cancer = LMWH or DOAC indefinitely (until cancer resolved)
+
+ESC 2021 ACUTE CARDIOVASCULAR CARE (ACS):
+Killip Classification (post-MI):
+  I: No HF signs (mortality 6%)
+  II: Mild HF (S3, basal rales, JVP ↑) (mortality 17%)
+  III: Pulmonary oedema (mortality 38%)
+  IV: Cardiogenic shock (mortality 67–80%)
+
+TIMI Risk Score (NSTEMI):
+  Age ≥65y (1), ≥3 CAD risk factors (1), Known coronary stenosis ≥50% (1), ST deviation (1), ≥2 anginal events in 24h (1), Aspirin in last 7 days (1), elevated troponin/CK-MB (1)
+  Score 0–2: low risk, Score 3–4: intermediate, Score 5–7: high risk → early invasive strategy
+
+GRACE Score: more accurate than TIMI. Calculated online. Score >140 = high risk → invasive within 24h.
+
+ESC 2023 CARDIAC IMAGING:
+Echo indications (Class I): suspected HF, murmur, IE, pericardial disease, acute cardiac cause of shock, post-MI
+LVEF assessment: biplane Simpson's rule (gold standard)
+Diastolic dysfunction grading: Grade I (impaired relaxation), II (pseudonormal — elevated filling pressures), III (restrictive)
+TAPSE <17mm: RV dysfunction (prognostic in PAH, PE, RV MI)
+Stress echo: for functional significance of intermediate lesions
+
+ESC 2022 PERIPHERAL ARTERY DISEASE (PAD):
+ABI (Ankle-Brachial Index):
+  >1.4: Non-compressible vessels (DM/calcification) — toe-brachial index
+  1.0–1.4: Normal
+  0.9–1.0: Borderline
+  <0.9: PAD confirmed
+  <0.5: Severe PAD (critical limb ischaemia)
+
+Fontaine classification:
+  I: Asymptomatic
+  II: Intermittent claudication (IIa >200m, IIb <200m)
+  III: Ischaemic rest pain
+  IV: Ulceration/gangrene (critical limb ischaemia)
+
+Management:
+  Medical: Aspirin 75mg OD + Statin (high-intensity) + Rivaroxaban 2.5mg BD (COMPASS trial) + Cilostazol 100mg BD (claudication)
+  Revascularisation: for critical limb ischaemia (endovascular first, bypass if failed)
+  Diabetes foot: multidisciplinary team, off-loading, wound care, antibiotics, vascular referral
+
+═══════════════════════════════════════════════
+ADDITIONAL INTERNATIONAL CLINICAL GUIDELINES
+═══════════════════════════════════════════════
+
+NICE (UK) GUIDELINES — RELEVANT TO GHANA:
+NICE Hypertension (2019):
+  Stage 1 HTN (140–159/90–99): treat if <80y. Preferred: CCB first-line (Amlodipine), then add ACEi or ARB, then add Thiazide-like diuretic (Indapamide preferred over HCTZ), then add Spironolactone
+  Stage 2 HTN (≥160/100): treat ALL patients immediately
+  Note: ESC/ACC/AHA AGREE on RAAS + CCB + Thiazide triple as standard Step 3
+
+NICE Diabetes (2022):
+  HbA1c target: 48 mmol/mol (6.5%) on diet/lifestyle alone; 53 mmol/mol (7%) on drugs
+  Metformin → SGLT2i (if CVD/HF/CKD — Empagliflozin or Dapagliflozin) OR GLP-1 RA (if overweight) OR DPP-4i OR Sulphonylurea
+
+IDSA (Infectious Disease Society of America) GUIDELINES:
+CAP (2019): Amoxicillin-Clavulanate ± Azithromycin (mild-moderate), Beta-lactam + macrolide or fluoroquinolone (moderate), Piperacillin-Tazobactam + Azithromycin (severe)
+C. difficile: Fidaxomicin 200mg BD x10d (preferred) or Vancomycin PO 125mg QID x10d (both superior to Metronidazole now)
+MRSA skin: Trimethoprim-Sulphamethoxazole (Co-trimoxazole) DS BD x5–7d OR Clindamycin 300–450mg TID
+Empiric meningitis: Ceftriaxone + Vancomycin + Dexamethasone ± Ampicillin (if >50y or immunocompromised)
+
+ISPAD (International Society Paediatric Adolescent Diabetes) 2022:
+DKA in children:
+  Mild (pH 7.20–7.30): oral rehydration if tolerating
+  Moderate (pH 7.10–7.20): IV fluids + insulin infusion
+  Severe (pH <7.10): IV fluids, insulin, ICU monitoring
+  AVOID insulin bolus — increases cerebral oedema risk in children
+  IV fluids: 10ml/kg NS bolus if shocked, then SLOW rehydration over 48h (deficit replacement)
+  Insulin infusion: 0.05–0.1 U/kg/h (AFTER 1h of fluids)
+  Monitor: glucose Q1h, U&E Q2h, pH Q4h, neurological observation Q1h (cerebral oedema risk)
+  Cerebral oedema (most feared complication): headache, bradycardia, papilloedema — MANNITOL 0.5–1g/kg IV STAT
+
+RCOG (Royal College Obstetricians & Gynaecologists) — MATERNAL:
+RCOG Obstetric Haemorrhage Guidelines (2016, updated 2022):
+  PPH definition: >500ml blood loss within 24h of delivery
+  Minor PPH: 500–1000ml
+  Major PPH: >1000ml (subdivide: moderate 1000–2000ml, severe >2000ml)
+  Massive obstetric haemorrhage: >2500ml OR need for ≥5 units PRBC OR ICU admission
+
+RCOG PPH management bundle:
+  Immediate: Call for help, 2 large-bore IVs, bloods (FBC/clotting/crossmatch/U&E)
+  Oxytocin 5 IU IV slow bolus then 40 IU in 500ml at 125ml/h
+  Ergometrine 0.5mg IM (if NOT hypertensive)
+  TXA 1g IV within 3h (WOMAN trial: 19% reduction in death from bleeding; use up to 24h)
+  Misoprostol 800mcg sublingual/rectal
+  Balloon tamponade: Bakri balloon 500ml (effective in uterine atony)
+  Interventional radiology: uterine artery embolisation
+  Surgery: B-Lynch suture, devascularisation, hysterectomy
+
+RCOG Pre-eclampsia pathway:
+  Aspirin 150mg nocte from 12 weeks (high-risk: >1 moderate risk factor OR ≥1 high-risk factor)
+  High-risk factors: prior pre-eclampsia, CKD, autoimmune (SLE/APS), DM, chronic HTN
+  Magnesium sulphate: 4g loading, 1g/h maintenance — ALSO for women with severe pre-eclampsia without eclampsia (MAGPIE trial)
+  Timing of delivery: 37 weeks for mild pre-eclampsia, immediately for severe/deteriorating
+
+WHO/RCOG FISTULA MANAGEMENT (relevant to Ghana):
+  Obstetric fistula: 33,000 new cases/year in Africa. 70% in Sub-Saharan Africa.
+  Causes: prolonged obstructed labour (main cause in Africa)
+  Management: surgical repair at specialist fistula centre (VVF repair)
+  Prevention: timely CS for obstructed labour, skilled birth attendance
+  Ghana: National Fistula Programme — referral to specialist centres
+
+SAMSON GUIDELINES — ANTIMICROBIAL STEWARDSHIP (WHO/CDC):
+Core principles:
+  Right drug, right dose, right route, right duration
+  Culture before antibiotics (do not delay if critically ill)
+  De-escalate at 48–72h based on culture/sensitivity
+  Stop antibiotics when no infection confirmed
+  Oral switch when tolerating oral (IV not superior to oral for most indications once clinically stable)
+
+Key stewardship messages for Ghana:
+  Do NOT use fluoroquinolones (Ciprofloxacin) for uncomplicated UTI (resistance rising)
+  Reserve Piperacillin-Tazobactam and Carbapenems for confirmed ESBL infections
+  Avoid prolonged courses (most infections: 5–7 days)
+  Co-trimoxazole resistance in E. coli UTI >65% in Ghana (GASP 2022) — use susceptibility data
+  Never give antibiotics for viral URTI (colds, flu) — patient education essential
+
+GHANA GASP 2022 — KEY RESISTANCE DATA:
+E. coli (UTI):
+  Ampicillin: 82% resistant
+  Co-trimoxazole: 65% resistant
+  Ciprofloxacin: 29% resistant
+  Nitrofurantoin: 8% resistant (PRESERVE for uncomplicated UTI)
+  Ceftriaxone: 22% resistant (ESBL producing)
+  Imipenem: 2% resistant
+
+S. aureus (wound/SSTI):
+  Methicillin (MRSA): 8% in community, 15% in hospital
+  Cloxacillin: 92% sensitive (for MSSA — use as first-line)
+  Co-trimoxazole: 78% sensitive (for MRSA in community)
+
+N. gonorrhoeae:
+  Ciprofloxacin: 58% resistant — DO NOT USE
+  Ceftriaxone: 99% sensitive (remains first-line)
+  Azithromycin: 12% resistant (combination therapy reduces risk)
+
+K. pneumoniae:
+  ESBL producers: 41% in hospital setting
+  Imipenem: 4% resistant (CRE — carbapenem resistant — CRITICAL threat)
+  Piperacillin-Tazobactam: 38% resistant
+
+`;
+
+const PATIENT_CTX = `\n\nACTIVE PATIENT — Akosua Mensah (PT-00441):
+34F, Ridge Regional Hospital, Greater Accra
+Diagnosis: Uncomplicated P. falciparum malaria (ICD-11: 1F40)
+Meds: Artemether-Lumefantrine 4 tabs BD x3 days (Day 1 of 3)
+Allergy: Penicillin — rash (documented, red banner flagged)
+Vitals: Temp 38.9°C · HR 102 · BP 118/76 · SpO2 97% · RR 20
+NHIS: GH-NHIS-2291874 (Active, NIA verified ✓)
+Lab: Malaria RDT +++ · Hb 10.2 g/dL (low) · WBC 11.4
+NHIS Claim pending: ICD-11 1F40 · GHC 48.00 · Awaiting review`;
+
+const PROMPTS = [
+  // ── GHANA STG 2023 ─────────────────────────────────────────
+  "Full malaria treatment — AL weight-band dosing table Ghana STG Ch.4",
+  "Severe malaria — IV Artesunate protocol, dose, monitoring (WHO/STG)",
+  "MgSO4 loading and maintenance for eclampsia — toxicity monitoring",
+  "HELLP syndrome — criteria, management, when to deliver",
+  "AMTSL protocol — oxytocin, cord traction, uterine massage (Ch.11)",
+  "PPH management — 4Ts stepwise: oxytocin, ergometrine, TXA, Bakri",
+  "TB HRZE weight-band dosing table + all side effects (Ch.14)",
+  "DKA management — fluid, insulin timing, potassium monitoring",
+  "Paediatric severe malaria — artesunate dose, hypoglycaemia protocol",
+  "Ghana EPI immunisation schedule — full table with CVX codes and ages",
+  "ACE inhibitor monitoring — K+ and eGFR schedule, pregnancy risk",
+  "Pre-eclampsia — severe features, antihypertensives, when to deliver",
+  "Community-acquired pneumonia — mild vs moderate vs severe treatment",
+  "ANC schedule — 8 contacts, supplements, IPTp, danger signs",
+  "HIV first-line ART — TDF+3TC+DTG, TB/HIV timing, OI prophylaxis",
+  "Neonatal resuscitation — steps, bag-mask ventilation, drugs",
+  "SAM management — F-75 vs F-100, RUTF, MUAC cutoffs (WHO)",
+  "Paediatric meningitis — Ceftriaxone dose, Dexamethasone timing",
+  "Burns management — Parkland formula, cooling, Silver sulfadiazine",
+  "STI syndromic management — discharge, ulcer, PID triple therapy",
+  // ── CLINICAL SCORING ────────────────────────────────────────
+  "NEWS2: RR 28, SpO2 91%, SBP 88, HR 118, Temp 38.8 — calculate step by step",
+  "NEWS2 full scoring table — all 6 parameters with thresholds",
+  "SOFA score — all 6 organ systems, scoring, sepsis definition",
+  "HELLP criteria — H, EL, LP: exact lab values for each criterion",
+  "PELOD-2 score — paediatric ICU severity (Kwame Darko scenario)",
+  "GCS — full table adults + paediatric modification for pre-verbal",
+  "Wells DVT score — all 9 variables, interpretation, next step",
+  "CHA2DS2-VASc — each variable, score thresholds, DOAC selection",
+  "Killip classification — 4 classes, mortality rates, management",
+  "GRACE vs TIMI — when to use each, high-risk threshold for PCI",
+  // ── ACC/AHA & ESC ────────────────────────────────────────────
+  "ACC/AHA 2023 vs ESC 2023 HTN — targets, drug sequence differences",
+  "ESC 2021 HFrEF GDMT — all 4 drugs, starting doses, titration targets",
+  "AHA 2020 CPR — rate, depth, 30:2, AED joules, adrenaline timing",
+  "WHO Surviving Sepsis Hour-1 Bundle — 5 actions with dosing",
+  "ACC STEMI protocol — PCI 90min target, fibrinolysis criteria, TNK",
+  "ESC AF ABC pathway — anticoagulation, rate vs rhythm, ablation",
+  "ACC/AHA statin intensity table — high/moderate/low with LDL targets",
+  "ESC VTE — PE severity, DOAC loading doses, duration by type",
+  "ESC/ACC endocarditis — Duke criteria, antibiotic regimens by organism",
+  "ACS DAPT — Ticagrelor vs Clopidogrel (PLATO), duration, bleeding risk",
+  // ── NHIS / SOPs / PLATFORM ──────────────────────────────────
+  "NHIA rejection codes R001, R024, R062 — exact action for each",
+  "SOP 002 — full daily NHIS claims schedule with exact times",
+  "SOP 003 — IoMT 5-minute SLA escalation: nurse → super user → matron → MO",
+  "List all 28 Cardio Academy resources by category",
+  "Draft SOAP note — Akosua Mensah PT-00441 malaria OPD visit",
+  "Certification requirements — 4 criteria, ceremony 15 May Korle Bu",
+  // ── DRUG REFERENCE ──────────────────────────────────────────
+  "Warfarin interactions — Metronidazole, Rifampicin, Co-trimoxazole",
+  "Renal dose adjustments — Metformin, Gentamicin, Lisinopril by eGFR",
+  "Ghana GASP 2022 — resistance data: E. coli, MRSA, gonorrhoea",
+  "FHIR R4 LOINC codes — HR, SpO2, BP, Hb, HbA1c, GeneXpert, Malaria RDT",
+];
+
+function md(text) {
+  return text
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/`([^`\n]+)`/g, "<code style='background:rgba(21,101,192,0.15);padding:1px 4px;border-radius:3px;font-size:12px;font-family:monospace;color:#90CAF9'>$1</code>")
+    .replace(/^### (.+)$/gm, "<div style='font-weight:600;font-size:13px;color:#90CAF9;margin:8px 0 4px'>$1</div>")
+    .replace(/^[•\-]\s+(.+)$/gm, "<li>$1</li>")
+    .replace(/(<li>.*<\/li>\n?)+/g, m => `<ul style='padding-left:16px;margin:4px 0'>${m}</ul>`)
+    .replace(/\n/g, "<br>");
+}
+
+const T = "#1565C0";
+const TL = "rgba(21,101,192,0.12)";
+
+export default function App() {
+  const [msgs, setMsgs] = useState([]);
+  const [inp, setInp] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [streamText, setStreamText] = useState("");
+  const [usePatient, setUsePatient] = useState(false);
+  const [status, setStatus] = useState("Ready");
+  const boxRef = useRef(null);
+  const taRef = useRef(null);
+  const logRef = useRef([]);
+  const didInit = useRef(false);
+
+  useEffect(() => {
+    if (!didInit.current) {
+      didInit.current = true;
+      setMsgs([{
+        role: "ai",
+        text: "**Cardio AI Clinical Assistant** — Ghana Digital Health Platform\n\nComprehensive clinical knowledge base:\n\n**Ghana STG 2023** — all 17 chapters (malaria, TB, HIV, maternal, paediatrics, CVD, surgery)\n**Ghana Health Service** — 16 regions, 2,070 facilities, GHS programmes, NHIS/NHIA\n**WHO Guidelines** — EML, Sepsis Bundle, mhGAP, IHR 2005, IMCI, Safe Surgery, Growth standards\n**ACC/AHA Guidelines** — HTN, HF, ACS/STEMI, AF, Lipids, CPR 2020, PAD, Valvular HD\n**ESC Guidelines** — HTN, HF (GDMT + SGLT2i), AF (ABC pathway), ACS, VTE, PAD, Endocarditis\n**NICE/RCOG/IDSA** — DM, CAP, PPH bundle, Pre-eclampsia, Antimicrobial stewardship\n**Ghana GASP 2022** — resistance data: E. coli, S. aureus, N. gonorrhoeae, K. pneumoniae\n**8 SOPs** · **Clinical scoring** (NEWS2/SOFA/HELLP) · **FHIR R4** · **Cardio Academy (28 resources)**\n\nToggle **Patient** for Akosua Mensah context. Click a prompt or type your question."
+      }]);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (boxRef.current) boxRef.current.scrollTop = boxRef.current.scrollHeight;
+  }, [msgs, streamText]);
+
+  async function send(override) {
+    const text = (override || inp).trim();
+    if (!text || busy) return;
+    setInp("");
+    if (taRef.current) taRef.current.style.height = "auto";
+
+    logRef.current = [...logRef.current, { role: "user", content: text }];
+    setMsgs(prev => [...prev, { role: "user", text }]);
+    setBusy(true);
+    setStreamText("");
+    setStatus("Streaming…");
+
+    try {
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "anthropic-version": "2023-06-01",
+          "anthropic-dangerous-direct-browser-access": "true",
+        },
+        body: JSON.stringify({
+          model: "claude-haiku-4-5-20251001",
+          max_tokens: 1024,
+          stream: true,
+          system: SYSTEM + (usePatient ? PATIENT_CTX : ""),
+          messages: logRef.current.slice(-12),
+        }),
+      });
+
+      if (!res.ok) {
+        const err = await res.json();
+        throw new Error(err.error?.message || `HTTP ${res.status}`);
+      }
+
+      const reader = res.body.getReader();
+      const dec = new TextDecoder();
+      let full = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        for (const line of dec.decode(value).split("\n")) {
+          if (!line.startsWith("data: ")) continue;
+          const raw = line.slice(6).trim();
+          if (raw === "[DONE]") continue;
+          try {
+            const ev = JSON.parse(raw);
+            if (ev.type === "content_block_delta" && ev.delta?.type === "text_delta") {
+              full += ev.delta.text;
+              setStreamText(full);
+            }
+          } catch (_) {}
+        }
+      }
+
+      logRef.current = [...logRef.current, { role: "assistant", content: full || "No response." }];
+      setMsgs(prev => [...prev, { role: "ai", text: full || "No response." }]);
+      setStreamText("");
+      setStatus("Ready");
+    } catch (e) {
+      setMsgs(prev => [...prev, { role: "err", text: `**Error:** ${e.message}` }]);
+      setStreamText("");
+      setStatus("Error");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function clear() {
+    setMsgs([{ role: "ai", text: "Cleared. Ask a new question about Cardio Academy or Ghana clinical protocols." }]);
+    setStreamText("");
+    logRef.current = [];
+    setStatus("Ready");
+  }
+
+  return (
+    <div style={{ display:"flex", flexDirection:"column", height:600, border:"2px solid rgba(201,168,76,0.3)", borderRadius:12, overflow:"hidden", background:"#06101E", fontFamily:"system-ui,sans-serif", color:"#fff" }}>
+
+      {/* Header */}
+      <div style={{ background:"#071228", borderBottom:"1px solid #1A2F55", padding:"9px 14px", display:"flex", alignItems:"center", gap:8, flexShrink:0, flexWrap:"wrap" }}>
+        <span style={{ fontWeight:700, fontSize:14, color:"#90CAF9" }}>Cardio<span style={{ color:"#fff" }}>AI</span></span>
+        <span style={{ fontSize:12, color:"#94A3B8" }}>Academy Clinical Assistant</span>
+        <span style={{ fontSize:10, padding:"2px 7px", borderRadius:20, background:"#0B1E3D", color:"#90CAF9", fontFamily:"monospace" }}>Claude · Streaming · 50 Prompts</span>
+        <div style={{ marginLeft:"auto", display:"flex", gap:6 }}>
+          <button onClick={() => setUsePatient(p => !p)} style={{ fontSize:11, padding:"2px 9px", borderRadius:20, border:`1px solid ${usePatient ? "#1565C0" : "#1A2F55"}`, background:usePatient ? "#1565C0" : "transparent", color:usePatient ? "#fff" : "#64748B", cursor:"pointer", fontFamily:"monospace" }}>
+            {usePatient ? "✓ " : ""}Akosua PT-00441
+          </button>
+          <button onClick={clear} style={{ fontSize:11, padding:"2px 9px", borderRadius:20, border:"1px solid rgba(255,255,255,0.1)", background:"transparent", color:"#64748B", cursor:"pointer", fontFamily:"monospace" }}>Clear</button>
+        </div>
+      </div>
+
+      {/* Body */}
+      <div style={{ display:"flex", flex:1, overflow:"hidden" }}>
+
+        {/* Sidebar */}
+        <div style={{ width:200, borderRight:"1px solid #1A2F55", overflowY:"auto", padding:10, flexShrink:0, background:"#0A1A35" }}>
+          <div style={{ fontSize:10, fontFamily:"monospace", color:"#5B7DB1", marginBottom:7, textTransform:"uppercase", letterSpacing:".08em" }}>Quick prompts</div>
+          {PROMPTS.map((p, i) => (
+            <div key={i} onClick={() => !busy && send(p)}
+              style={{ fontSize:11.5, color:"#90CAF9", background:"#0B1E3D", border:"1px solid rgba(13,148,136,0.14)", borderRadius:6, padding:"5px 7px", marginBottom:4, cursor:busy?"default":"pointer", lineHeight:1.4, opacity:busy?0.45:1 }}>
+              {p}
+            </div>
+          ))}
+        </div>
+
+        {/* Chat */}
+        <div style={{ flex:1, display:"flex", flexDirection:"column", overflow:"hidden" }}>
+          <div ref={boxRef} style={{ flex:1, overflowY:"auto", padding:12, display:"flex", flexDirection:"column", gap:10, background:"#080F1E" }}>
+
+            {msgs.map((m, i) => {
+              const isUser = m.role === "user";
+              const isErr = m.role === "err";
+              return (
+                <div key={i} style={{ display:"flex", gap:8, alignItems:"flex-start", flexDirection:isUser?"row-reverse":"row" }}>
+                  <div style={{ width:26, height:26, borderRadius:"50%", display:"flex", alignItems:"center", justifyContent:"center", fontSize:11, fontWeight:600, flexShrink:0, marginTop:2, background:isUser?"#1565C0":isErr?"rgba(220,38,38,0.2)":"#0B1E3D", color:isUser?"#FFFFFF":isErr?"#F87171":"#90CAF9" }}>
+                    {isUser ? "JA" : "AI"}
+                  </div>
+                  <div style={{ maxWidth:"78%", padding:"8px 12px", borderRadius:isUser?"10px 3px 10px 10px":"3px 10px 10px 10px", fontSize:13, lineHeight:1.65, wordBreak:"break-word", background:isUser?"#1565C0":isErr?"rgba(220,38,38,0.08)":"#0D2147", border:`1px solid ${isUser?"#1E4A9A":isErr?"rgba(220,38,38,0.3)":"#1A2F55"}`, color:isErr?"#FCA5A5":"#fff" }}
+                    dangerouslySetInnerHTML={{ __html: md(m.text) }} />
+                </div>
+              );
+            })}
+
+            {busy && (
+              <div style={{ display:"flex", gap:8, alignItems:"flex-start" }}>
+                <div style={{ width:26, height:26, borderRadius:"50%", background:"#0B1E3D", color:"#90CAF9", display:"flex", alignItems:"center", justifyContent:"center", fontSize:11, fontWeight:600, flexShrink:0, marginTop:2 }}>AI</div>
+                <div style={{ maxWidth:"78%", padding:"8px 12px", background:"#0D2147", border:"1px solid #1A2F55", borderRadius:"3px 10px 10px 10px", fontSize:13, lineHeight:1.65, color:"#fff", minWidth:50 }}>
+                  {streamText
+                    ? <><span dangerouslySetInnerHTML={{ __html: md(streamText) }} /><span style={{ display:"inline-block", width:2, height:13, background:"#90CAF9", marginLeft:2, verticalAlign:"middle", animation:"blink 1s infinite" }} /></>
+                    : <span style={{ display:"flex", gap:4, padding:"2px 0" }}>
+                        {[0,1,2].map(n => <span key={n} style={{ width:6, height:6, borderRadius:"50%", background:"#90CAF9", display:"inline-block", animation:`bounce 0.9s ${n*0.18}s infinite` }} />)}
+                      </span>
+                  }
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div style={{ fontSize:11, fontFamily:"monospace", color:"#475569", padding:"3px 12px", borderTop:"1px solid #1A2F55", background:"#071228", flexShrink:0 }}>
+            {status}
+          </div>
+
+          <div style={{ borderTop:"1px solid rgba(255,255,255,0.07)", padding:10, display:"flex", gap:8, alignItems:"flex-end", background:"#071228", flexShrink:0 }}>
+            <textarea ref={taRef} value={inp}
+              onChange={e => { setInp(e.target.value); e.target.style.height="auto"; e.target.style.height=Math.min(e.target.scrollHeight,100)+"px"; }}
+              onKeyDown={e => { if(e.key==="Enter"&&!e.shiftKey){ e.preventDefault(); send(); } }}
+              placeholder="Ask about any resource, exercise, clinical protocol, or quiz answer… (Enter to send)"
+              rows={1}
+              style={{ flex:1, background:"#0B1E3D", border:"1px solid #1E3A6E", borderRadius:8, padding:"8px 10px", color:"#fff", fontSize:13, fontFamily:"system-ui,sans-serif", resize:"none", outline:"none", minHeight:38, maxHeight:100, lineHeight:1.5 }} />
+            <button onClick={() => send()} disabled={busy || !inp.trim()}
+              style={{ width:36, height:36, borderRadius:"50%", background:busy||!inp.trim()?"#1A2F55":"#1565C0", border:"none", color:"#fff", cursor:busy||!inp.trim()?"default":"pointer", fontSize:15, display:"flex", alignItems:"center", justifyContent:"center", flexShrink:0 }}>
+              ➤
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <style>{`
+        @keyframes bounce{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}} .sidebar-chip:hover{opacity:0.75;}
+        @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+      `}</style>
+    </div>
+  );
+}
